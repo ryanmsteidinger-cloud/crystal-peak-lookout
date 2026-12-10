@@ -1,0 +1,189 @@
+---
+import { withBase } from '../lib/paths';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+
+const title = 'Book a Fire Lookout Stay in Idaho | Crystal Peak';
+const description =
+  'Check availability and book Crystal Peak Lookout direct. A fire tower stay for two in the Idaho forest with a wood-fired sauna.';
+
+const hero = photo('crystal-peak-lookout-winter-sunset-ridgeline');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Book', path: '/book/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+
+const addons = [
+  {
+    name: 'Side-by-side ride',
+    text: 'A forest ride, once insurance, a waiver, and a price exist. Not for sale.',
+  },
+  {
+    name: 'Stargazing kit',
+    text: 'A blanket, a red light, and a sky chart are the idea. Contents and price are not set.',
+  },
+  {
+    name: 'Firewood and ice bundle',
+    text: 'Extra wood and ice for a stay that wants less hauling. Price not set.',
+  },
+  {
+    name: 'Winter ride up',
+    text: 'A ride from the snow line is not offered. No vehicle is promised.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    kicker="Book direct"
+    title="Book your stay at Crystal Peak Lookout."
+    lede="Pick your dates. Two guests, one bed, one very good view. The calendar is a marked placeholder until the OwnerRez widget is pasted in."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p>
+        4WD is required for the last quarter mile. The toilet is an outhouse. Bring drinking water. Check-in, check-out, and the cancellation policy are not set yet, and no nightly rate is published on this page.
+      </p>
+      <div id="requested-dates" hidden></div>
+
+      <div id="booking-widget" class="widget-slot" data-widget="ownerrez-book-now" style="margin-top:1.5rem">
+        <h2>Check availability</h2>
+        <Placeholder>
+          The OwnerRez booking calendar is not connected yet. This area does not take a reservation. Paste the Book Now embed into this box when the account is ready. The README explains where.
+        </Placeholder>
+        <!--
+          OWNERREZ WIDGET
+          Paste the Book Now embed code below this comment.
+          Docs: https://www.ownerrez.com/support/articles/widgets
+          Then remove the Placeholder block above.
+        -->
+        <div class="calendar-fake" aria-hidden="true">
+          {Array.from({ length: 35 }).map(() => <span></span>)}
+        </div>
+        <p id="date-echo" class="caption"></p>
+      </div>
+      <noscript>
+        <p class="tbc">
+          <strong>Placeholder</strong>
+          The booking calendar needs JavaScript. Use the inquiry form on this page. It does not send yet either. A contact address is still to be added.
+        </p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section" id="rates" style="padding-top:0">
+    <div class="wrap">
+      <h2>Rates</h2>
+      <Placeholder>No nightly rate, fee, tax, or deposit is published until those numbers are set in OwnerRez. Do not type a price into this page ahead of the booking engine.</Placeholder>
+      <dl class="specs">
+        <div><dt>Nightly rate</dt><dd>Not set.</dd></div>
+        <div><dt>Stay or cleaning fee</dt><dd>Not set.</dd></div>
+        <div><dt>Minimum stay</dt><dd>Not set.</dd></div>
+        <div><dt>Damage deposit</dt><dd>Not set. A Stripe hold through OwnerRez is the planned tool, not a number.</dd></div>
+        <div><dt>Lodging tax</dt><dd>Not configured. Idaho and county tax registration is a separate step.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="policies" style="padding-top:0">
+    <div class="wrap">
+      <h2>Policies</h2>
+      <dl class="specs">
+        <div>
+          <dt>Cancellation</dt>
+          <dd>Will match the policy set in the booking engine.</dd>
+          <Placeholder>Nothing is quoted here. A previous listing used a 30-day window. That is not this listing’s policy until you choose it.</Placeholder>
+        </div>
+        <div>
+          <dt>Check-in and check-out</dt>
+          <dd>Not set. Arrival details, including the lock, are sent after booking and are not on this website.</dd>
+        </div>
+        <div>
+          <dt>House rules</dt>
+          <dd>Quiet, no smoking or vaping, no parties. The cab sleeps two. Full rules will be confirmed in the engine. <a href={withBase('/the-lookout/#house-rules')}>Read the working rules</a>.</dd>
+        </div>
+        <div>
+          <dt>Pets</dt>
+          <dd>Not decided.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="add-ons" style="padding-top:0">
+    <div class="wrap">
+      <h2>Add-ons, not yet for sale</h2>
+      <p>OwnerRez can show optional extras on the confirm-and-pay step. None of these are offered until insurance, a waiver, equipment, and a price are in place.</p>
+      <div class="addon-grid">
+        {addons.map((item) => (
+          <article class="addon-card">
+            <h3>{item.name} <span class="planned">Not available</span></h3>
+            <p>{item.text}</p>
+            <Placeholder>Availability, price, insurance, and waiver are all open.</Placeholder>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Book direct, or book later on Airbnb</h2>
+      <div class="love-grid">
+        <article class="love-card">
+          <h3>Book direct</h3>
+          <Placeholder>A direct-booking perk is not chosen. Ideas that are not promises: flexible dates, a welcome basket, or no guest service fee. Pick one later. Do not invent urgency or scarcity.</Placeholder>
+        </article>
+        <article class="love-card">
+          <h3>Prefer Airbnb?</h3>
+          <Placeholder>Link the new Airbnb listing here when it exists, on the new host account. Do not link a previous listing, and do not mention its reviews, badge, or rating.</Placeholder>
+        </article>
+        <article class="love-card">
+          <h3>Payments</h3>
+          <p>When booking is turned on, card payments are planned through Stripe on an OwnerRez checkout. That connection is not live. This page does not take a card.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inquiry" style="padding-top:0">
+    <div class="wrap" style="display:grid; gap:1rem; max-width:40rem">
+      <h2>Book by inquiry</h2>
+      <p>A fallback for when the widget is down, or before it is installed. It does not send.</p>
+      <ContactForm id="booking-inquiry" />
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { href: '/the-lookout/', title: 'See the lookout', text: 'The cab, the sauna, and the off-grid list.' },
+      { href: '/faq/', title: 'Stay FAQ', text: 'Water, toilet, 4WD, winter, and what to bring.' },
+      { href: '/getting-here/', title: 'Getting here', text: 'The road, the driveway, and winter access.' },
+    ]}
+  />
+</Base>
+
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var arrive = params.get('arrive');
+    var depart = params.get('depart');
+    var echo = document.getElementById('date-echo');
+    if (echo && arrive && depart) {
+      echo.textContent = 'Dates from the homepage: arrive ' + arrive + ', depart ' + depart + '. The OwnerRez widget can read this query string once it is installed. These dates are not a reservation.';
+    }
+  })();
+</script>

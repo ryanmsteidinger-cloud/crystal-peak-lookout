@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Placeholder from '../components/Placeholder.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+
+const title = 'Cabin with a Wood-Fired Sauna in North Idaho';
+const description =
+  'A wood-fired cedar sauna under the pines below a 1959 fire lookout. How it works and why guests love it.';
+
+const hero = photo('crystal-peak-sauna-cabin-forest-sunbeam');
+const interior = photo('crystal-peak-wood-fired-cedar-sauna-interior');
+const door = photo('crystal-peak-cedar-sauna-stove-doorway');
+const wall = photo('crystal-peak-sauna-cedar-wall-salt-lamps-thermometer');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Sauna', path: '/sauna/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+const saunaPhotos = [hero, interior, door, wall];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    kicker="Below the tower"
+    title="A wood-fired cedar sauna under the pines."
+    lede="The lookout is where you sleep. The sauna is where the day lets go. It sits in the trees beneath the tower, heated with wood, and it is the reason a lot of trips feel complete."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section">
+    <div class="wrap stack">
+      <div class="split">
+        <div class="prose">
+          <h2>How the sauna works</h2>
+          <p>
+            This is a wood-fired cedar sauna, separate from the cab, with its own stove and its own deck. It is not electric, and it is not instant. Plan 45 to 90 minutes from the time you light it. Firewood is supplied. A starter is described as provided.
+          </p>
+          <p>
+            Use the silicone gloves on the door. Shoes stay outside. Food stays outside. Pets stay outside. When you are hot, cool off with the outdoor bucket shower in summer, or step into the snow in winter, then go back in if you want another round.
+          </p>
+          <p>
+            Leave if you feel unwell. Drink the water you brought. The sauna is a pleasure in a remote place, which is a reason to be boring and careful about fire: stay with it while it is lit, and put it fully out before you climb back to bed.
+          </p>
+          <Placeholder>Capacity and safe operating limits are not confirmed. Confirm the torch, the firestarter, and the condition of the stove before publishing a how-to that is more specific than this.</Placeholder>
+        </div>
+        <Photo photo={interior} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+      <div class="split reverse">
+        <div>
+          <h2>What to bring</h2>
+          <ul class="checklist">
+            <li>A towel or a swimsuit</li>
+            <li>Sandals or shoes you can slip off</li>
+            <li>Drinking water</li>
+            <li>Patience for the heat-up</li>
+            <li>A headlamp, if you will walk back in the dark</li>
+          </ul>
+          <Placeholder>Whether the lookout provides towels is not confirmed. Until it is, bring your own.</Placeholder>
+        </div>
+        <Photo photo={door} sizes="(min-width: 880px) 40vw, 70vw" />
+      </div>
+      <Photo photo={wall} sizes="(min-width: 800px) 36vw, 70vw" caption="Cedar wall, salt lamps, and a thermometer. Operating limits are not stated from this photo." />
+      <div>
+        <h2>What this page does not claim</h2>
+        <p>
+          There is no published capacity, no published maximum temperature, and no deck fire pit listed as a current amenity. An older photo shows chairs and a fire pit on a deck. Recent guest reports say that pit was removed. It is not shown here as something you can use.
+        </p>
+        <p>
+          The sauna is also not a promise that the stay has running hot water. The shower is a cold bucket in summer. The cab has no indoor bath.
+        </p>
+      </div>
+      <GalleryGrid photos={saunaPhotos} />
+    </div>
+  </section>
+  <Related
+    links={[
+      { href: '/the-lookout/', title: 'The whole lookout', text: 'Cab, deck, kitchen, and the off-grid list.' },
+      { href: '/seasons/#winter', title: 'Sauna in the snow', text: 'Winter access, then heat.' },
+    ]}
+  />
+  <CtaBand heading="Heat the sauna after you climb." text="A cabin with a wood-fired sauna, for two, in the Idaho forest. Book direct." />
+</Base>

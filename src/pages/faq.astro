@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { faq } from '../data/faq';
+import { breadcrumbLd, faqLd } from '../lib/seo';
+
+const title = 'Fire Lookout Stay FAQ: Water, Toilet, 4WD, Winter';
+const description =
+  'Answers about staying in a fire lookout: water, toilet, power, sauna, pets, winter access and what to bring.';
+
+const hero = photo('crystal-peak-lookout-reading-nook-books-windows');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'FAQ', path: '/faq/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    { '@context': 'https://schema.org', ...faqLd(faq) },
+    { '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) },
+  ]}
+>
+  <PageHero
+    kicker="Before you book"
+    title="Questions about staying in the fire lookout."
+    lede="Water, the outhouse, the driveway, winter, and the sauna. Straight answers, including the ones that are still open."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section">
+    <div class="wrap" style="max-width:48rem">
+      <div class="faq-list">
+        {faq.map((item) => (
+          <article id={item.id}>
+            <h2>{item.question}</h2>
+            <p>{item.answer}</p>
+            {item.id === 'safety' && (
+              <Placeholder>Do not add smoke or carbon monoxide alarms to this answer until the units are installed. This site does not claim they are there.</Placeholder>
+            )}
+            {item.id === 'pets' && (
+              <Placeholder>Replace this answer when the pet policy is decided. Until then, do not tell anyone a dog is welcome.</Placeholder>
+            )}
+            {item.id === 'times' && (
+              <Placeholder>Add check-in and check-out once they are chosen. Keep lock instructions out of this page.</Placeholder>
+            )}
+            {item.id === 'cancellation' && (
+              <Placeholder>Paste the final cancellation policy here and in the booking engine together, so the two never disagree.</Placeholder>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Related
+    links={[
+      { href: '/the-lookout/#off-grid', title: 'Off-grid, honestly', text: 'The same facts, with a packing list beside them.' },
+      { href: '/getting-here/', title: 'Getting here', text: 'The gravel road, the 4WD driveway, and winter.' },
+      { href: '/book/', title: 'Book direct', text: 'The calendar placeholder and the inquiry form.' },
+    ]}
+  />
+  <CtaBand />
+</Base>

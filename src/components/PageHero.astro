@@ -1,0 +1,47 @@
+---
+import { withBase } from '../lib/paths';
+import Photo from './Photo.astro';
+import type { Photo as PhotoType } from '../data/photos';
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  kicker: string;
+  title: string;
+  lede: string;
+  crumbs: Crumb[];
+  photo?: PhotoType;
+  priority?: boolean;
+}
+const { kicker, title, lede, crumbs, photo, priority = true } = Astro.props;
+---
+
+<header class="page-hero">
+  <div class="page-hero-copy">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        {crumbs.map((crumb, index) => (
+          <li>
+            {index < crumbs.length - 1 ? (
+              <a href={withBase(crumb.path)}>{crumb.name}</a>
+            ) : (
+              <span aria-current="page">{crumb.name}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="kicker">{kicker}</p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  {photo && (
+    <div class="page-hero-media">
+      <Photo
+        photo={photo}
+        bare
+        priority={priority}
+        sizes="(min-width: 900px) 48vw, 100vw"
+      />
+    </div>
+  )}
+</header>

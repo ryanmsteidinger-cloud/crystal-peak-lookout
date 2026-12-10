@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+
+const title = 'Stargazing Cabin in Idaho: Dark Skies';
+const description =
+  'Milky Way nights from a fire lookout deck in the Idaho forest. Best seasons, tips and what to bring.';
+
+const hero = photo('crystal-peak-fire-lookout-glowing-at-night');
+const milky = photo('crystal-peak-fire-lookout-milky-way-stargazing');
+const pines = photo('crystal-peak-lookout-milky-way-over-pines');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Stargazing', path: '/stargazing/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    kicker="After the lamps go off"
+    title="Dark skies from the lookout deck."
+    lede="The tower is already above the trees. On a clear night, with the cab dark, the sky is the rest of the room."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section night">
+    <div class="wrap stack">
+      <div class="split">
+        <div>
+          <h2>A stargazing cabin, without a fake sky rating</h2>
+          <p>
+            Fernwood is a small town, and the lookout is in the forest beyond it. Town lights are not next door. That is the honest version of “dark skies.” This page does not claim a Bortle class, a certified dark-sky park, or a night that is clear on demand.
+          </p>
+          <p>
+            The bright core of the Milky Way is a summer sight from these latitudes. Moonless nights are the dark ones. New moon, or the nights just beside it, are when the tower photographs the way the night pictures look. Winter nights are brilliant in a different way: cold, sharp, and often a sky full of stars without the summer core.
+          </p>
+          <p>
+            Smoke from regional fires can dull a summer sky. Clouds can end the show. Come for the chance, and have the stove and the sauna as the plan if the sky does not cooperate.
+          </p>
+        </div>
+        <Photo photo={milky} sizes="(min-width: 880px) 40vw, 80vw" caption="Milky Way over the tower. A smaller original, shown at content size, not stretched full-bleed." />
+      </div>
+      <div class="split reverse">
+        <div>
+          <h2>How to watch</h2>
+          <ul class="checklist">
+            <li>Turn the cab lamps off and give your eyes twenty minutes</li>
+            <li>Use a red light if you need to see the stair</li>
+            <li>Bring a blanket or a sleeping bag to the deck</li>
+            <li>Download a sky app before you lose cell service on the drive</li>
+            <li>Look south in summer for the bright core</li>
+          </ul>
+          <p style="margin-top:1rem">The deck has no railing you should lean out over in the dark. Stay inside the rail, and use the headlamp on the stairs.</p>
+        </div>
+        <Photo photo={pines} sizes="(min-width: 880px) 46vw, 100vw" caption="The Milky Way over pine silhouettes near the lookout." />
+      </div>
+      <div>
+        <h2>A kit, later</h2>
+        <p>
+          A stargazing kit is on the list of possible add-ons: something like a red light, a blanket, and a simple chart. It is not packed, not priced, and not for sale.
+        </p>
+        <Placeholder>Write the kit contents, the price, and the waiver status here only after they exist. Until then the booking page marks the kit as unavailable.</Placeholder>
+      </div>
+    </div>
+  </section>
+  <Related
+    links={[
+      { href: '/seasons/#summer', title: 'Summer nights', text: 'Long evenings, then a darker sky.' },
+      { href: '/the-lookout/#off-grid', title: 'Bring a headlamp', text: 'The outhouse path is part of the night.' },
+    ]}
+  />
+  <CtaBand heading="Sleep where you were looking." text="Book the fire lookout, turn the lamps down, and see what the sky does." />
+</Base>

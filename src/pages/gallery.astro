@@ -1,0 +1,91 @@
+---
+import { withBase, absUrl } from '../lib/paths';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { allPhotos, photosByUsage } from '../data/photos';
+import { breadcrumbLd, imageGalleryLd } from '../lib/seo';
+
+const title = 'Fire Lookout Photos | Crystal Peak Lookout';
+const description =
+  'Photos of Crystal Peak Lookout, a 1959 fire tower near Fernwood, Idaho: the cab, the deck, the wood-fired sauna, winter snow and the Milky Way.';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Gallery', path: '/gallery/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+
+const galleryImages = await Promise.all(
+  allPhotos.map(async (item) => {
+    const rendered = await getImage({
+      src: item.src,
+      width: Math.min(1200, item.src.width),
+      format: 'webp',
+      quality: 65,
+    });
+    const note = [
+      item.alt,
+      item.usage === 'model-release' ? 'Pending model-release confirmation.' : '',
+      item.note ?? '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return {
+      url: absUrl(origin, rendered.src),
+      caption: note,
+      width: item.src.width,
+      height: item.src.height,
+    };
+  }),
+);
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    imageGalleryLd(origin, galleryImages),
+    { '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) },
+  ]}
+>
+  <section class="section" style="background:var(--forest); color:var(--cream)">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href={withBase('/')}>Home</a></li>
+          <li><span aria-current="page">Gallery</span></li>
+        </ol>
+      </nav>
+      <p class="kicker">The place, in pictures</p>
+      <h1>Fire lookout photos.</h1>
+      <p class="lede">The tower, the cab, the sauna, and the sky. Select any photo to open it. Files that are only 1280 pixels wide are shown at content size, not stretched across the screen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The lookout</h2>
+      <GalleryGrid photos={photosByUsage('public')} featured="crystal-peak-fire-lookout-tower-snowy-forest-winter" />
+
+      <div class="hold-block" id="unconfirmed">
+        <h2>Earlier seasons, not a current promise</h2>
+        <Placeholder>These frames stay in the archive so they are not lost. They are not amenities. The snowcat is not offered as winter transport. The fire pit is not listed as something on the deck today.</Placeholder>
+        <GalleryGrid photos={photosByUsage('unconfirmed')} />
+      </div>
+
+      <div class="hold-block" id="held">
+        <h2>Held for model-release confirmation</h2>
+        <Placeholder>
+          These photos show identifiable people from a February 2019 shoot. They stay off the marketing pages until image rights and model releases are confirmed. Do not use them in ads before that.
+        </Placeholder>
+        <GalleryGrid photos={photosByUsage('model-release')} />
+      </div>
+
+      <p class="caption" style="margin-top:1.5rem">Photographer credit is not yet assigned. Several summer, sauna, and night frames have no higher-resolution original than 1280 pixels on the long edge.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,63 @@
+---
+import { withBase } from '../lib/paths';
+import ContactForm from './ContactForm.astro';
+
+const explore = [
+  { href: '/the-lookout/', label: 'The fire tower cabin' },
+  { href: '/history/', label: 'Fire lookout history' },
+  { href: '/seasons/', label: 'Seasons at the lookout' },
+  { href: '/sauna/', label: 'Wood-fired sauna' },
+  { href: '/stargazing/', label: 'Dark skies' },
+  { href: '/gallery/', label: 'Photo gallery' },
+  { href: '/journal/', label: 'Lookout journal' },
+  { href: '/getting-here/', label: 'Getting here' },
+  { href: '/faq/', label: 'Stay FAQ' },
+  { href: '/book/', label: 'Book direct' },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="kicker">Crystal Peak Lookout</p>
+      <p>
+        A restored 1959 fire lookout on private forest near Fernwood, Idaho, in the
+        Idaho Panhandle. About 25 feet up, glass on every side, a wood stove in the
+        cab and a wood-fired sauna in the trees.
+      </p>
+      <p>
+        The street address and arrival instructions are sent after you book. They are
+        not published here.
+      </p>
+    </div>
+    <div>
+      <h2 class="kicker">Explore</h2>
+      <ul class="footer-links">
+        {explore.map((item) => (
+          <li><a href={withBase(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="kicker">Write to us</h2>
+      <p>Questions about the stay. This form does not send yet.</p>
+      <ContactForm id="footer-contact" compact />
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>
+      Near Fernwood, Benewah County, Idaho. Roughly 20 miles from St. Maries, about
+      70 miles from Coeur d’Alene, about two hours from Spokane.
+      Policies live on the <a href={withBase('/book/#policies')}>booking page</a>.
+    </p>
+    <p>© {new Date().getFullYear()} Crystal Peak Lookout</p>
+  </div>
+</footer>
+
+<div class="book-bar">
+  <p>
+    <strong>Sleep above the trees.</strong>
+    Two guests, one fire lookout.
+  </p>
+  <a class="btn" href={withBase('/book/')} data-track="book">Book now</a>
+</div>

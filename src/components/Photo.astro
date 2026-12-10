@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import { widthsFor, type Photo } from '../data/photos';
+
+interface Props {
+  photo: Photo;
+  sizes?: string;
+  bare?: boolean;
+  priority?: boolean;
+  class?: string;
+  caption?: string;
+}
+
+const {
+  photo,
+  sizes = '(min-width: 900px) 50vw, 100vw',
+  bare = false,
+  priority = false,
+  class: className,
+  caption,
+} = Astro.props;
+
+const widths = widthsFor(photo.src);
+const shownCaption = caption ?? photo.note;
+---
+
+{bare ? (
+  <Picture
+    src={photo.src}
+    formats={['webp']}
+    fallbackFormat="jpeg"
+    widths={widths}
+    sizes={sizes}
+    alt={photo.alt}
+    quality={68}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : 'auto'}
+    class={className}
+  />
+) : (
+  <figure class:list={['frame', className, { limited: photo.limited }]}>
+    <Picture
+      src={photo.src}
+      formats={['webp']}
+      fallbackFormat="jpeg"
+      widths={widths}
+      sizes={sizes}
+      alt={photo.alt}
+      quality={68}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+    {shownCaption && <figcaption class="caption">{shownCaption}</figcaption>}
+  </figure>
+)}

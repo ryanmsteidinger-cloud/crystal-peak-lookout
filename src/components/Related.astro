@@ -1,0 +1,28 @@
+---
+import { withBase } from '../lib/paths';
+interface Link {
+  href: string;
+  title: string;
+  text: string;
+}
+interface Props {
+  links: Link[];
+}
+const { links } = Astro.props;
+---
+
+<aside class="related section" style="padding-top:0">
+  <div class="wrap">
+    <h2>Keep reading</h2>
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a href={withBase(link.href)}>
+            <strong>{link.title}</strong>
+            <span>{link.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

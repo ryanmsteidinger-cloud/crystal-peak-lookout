@@ -1,0 +1,19 @@
+---
+import { withBase } from '../lib/paths';
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = 'Your dates, your sky.',
+  text = 'Two guests, one bed, and a fire lookout above the trees. Check availability and book direct.',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <a class="btn" href={withBase('/book/')} data-track="book">Check availability</a>
+  </div>
+</section>

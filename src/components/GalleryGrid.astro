@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import { widthsFor, type Photo } from '../data/photos';
+
+interface Props {
+  photos: Photo[];
+  featured?: string;
+}
+const { photos, featured } = Astro.props;
+---
+
+<div class="gallery-grid">
+  {photos.map((item) => (
+    <div id={item.id} class:list={[{ 'shot-span': item.id === featured }]}>
+      <button
+        type="button"
+        class:list={['shot', { portrait: item.src.height > item.src.width }]}
+        data-lightbox
+        data-alt={item.alt}
+        data-note={[item.note, item.usage === 'model-release' ? 'Pending model-release confirmation.' : ''].filter(Boolean).join(' ')}
+      >
+        <Picture
+          src={item.src}
+          formats={['webp']}
+          fallbackFormat="jpeg"
+          widths={widthsFor(item.src).filter((width) => width <= 1600)}
+          sizes="(min-width: 1100px) 25vw, (min-width: 800px) 33vw, 50vw"
+          alt={item.alt}
+          quality={64}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+      {(item.note || item.usage === 'model-release') && (
+        <p class="shot-note">
+          {item.usage === 'model-release' && 'Pending model-release confirmation. '}
+          {item.note}
+        </p>
+      )}
+    </div>
+  ))}
+</div>

@@ -1,0 +1,21 @@
+{
+  "name": "crystal-peak-lookout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "assets": "node scripts/generate-brand-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

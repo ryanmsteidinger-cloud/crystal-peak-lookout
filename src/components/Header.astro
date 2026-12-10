@@ -1,0 +1,83 @@
+---
+import { withBase } from '../lib/paths';
+import { nav } from '../data/site';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === withBase(href) ? 'page' : undefined);
+---
+
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-overlay={overlay ? 'true' : 'false'}>
+  <div class="header-bar">
+    <a class="brand" href={withBase('/')}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="10" fill="#1c2822"></rect>
+        <path d="M9 23h46l-5.5-7H14.5z" fill="#f3ecdf"></path>
+        <rect x="11" y="23" width="42" height="13" fill="#b7412c"></rect>
+        <rect x="14.5" y="26" width="35" height="6" fill="#f6f1e7"></rect>
+        <path d="M8 36h48v2.2H8z" fill="#8d2e1e"></path>
+        <path d="M20 38.2 L15 56 M44 38.2 L49 56 M27 38.2 L25 56 M37 38.2 L39 56" stroke="#f3ecdf" stroke-width="2.1" fill="none"></path>
+        <path d="M17 48.5h30" stroke="#f3ecdf" stroke-width="1.7"></path>
+      </svg>
+      <span>
+        <span class="brand-name">Crystal Peak</span>
+        <span class="brand-sub">Lookout</span>
+      </span>
+    </a>
+    <nav id="site-nav" class="primary-nav" aria-label="Primary">
+      <button type="button" class="nav-close">Close</button>
+      {nav.map((item) => (
+        <a href={withBase(item.href)} aria-current={current(item.href)}>{item.label}</a>
+      ))}
+      <a class="nav-book" href={withBase('/book/')} data-track="book">Book now</a>
+    </nav>
+    <a class="btn header-book" href={withBase('/book/')} data-track="book">Book now</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var header = document.querySelector('.site-header');
+    var nav = document.getElementById('site-nav');
+    var toggle = document.querySelector('.nav-toggle');
+    if (!header || !nav || !toggle) return;
+    if (header.getAttribute('data-overlay') === 'true') {
+      var onScroll = function () {
+        header.classList.toggle('is-stuck', window.scrollY > 20);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    var label = toggle.querySelector('.visually-hidden');
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-open', open);
+      if (label) label.textContent = open ? 'Close menu' : 'Menu';
+    }
+    function closeNav() { setOpen(false); }
+    toggle.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      setOpen(open);
+      if (open) {
+        var closeBtn = nav.querySelector('.nav-close');
+        if (closeBtn) closeBtn.focus();
+      }
+    });
+    var closer = nav.querySelector('.nav-close');
+    if (closer) closer.addEventListener('click', closeNav);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeNav();
+    });
+    nav.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('a')) closeNav();
+    });
+  })();
+</script>

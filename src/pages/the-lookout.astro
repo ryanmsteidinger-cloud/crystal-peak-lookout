@@ -1,0 +1,424 @@
+---
+import { withBase, absUrl } from '../lib/paths';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Placeholder from '../components/Placeholder.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo, photosByUsage } from '../data/photos';
+import { faqByIds, lookoutFaqIds } from '../data/faq';
+import { breadcrumbLd, faqLd, lodgingLd } from '../lib/seo';
+
+const title = 'Off-Grid Fire Tower Cabin with Sauna in Idaho';
+const description =
+  'Inside the Crystal Peak fire tower: a glass-walled 1959 cab for two, a wood stove, a wood-fired sauna and honest off-grid details.';
+
+const hero = photo('crystal-peak-fire-lookout-interior-wood-stove-windows');
+const bed = photo('crystal-peak-lookout-bed-striped-blanket-windows');
+const bedSummer = photo('crystal-peak-lookout-bed-summer-light-forest-views');
+const kitchenSummer = photo('crystal-peak-fire-lookout-cab-stove-kitchen-summer');
+const deck = photo('crystal-peak-lookout-winter-sunset-ridgeline');
+const golden = photo('crystal-peak-lookout-deck-golden-hour-forest-view');
+const stairs = photo('crystal-peak-fire-tower-stairs-climb');
+const kettle = photo('crystal-peak-lookout-kitchen-window-chemex-cocoa-tea');
+const coffee = photo('crystal-peak-lookout-pour-over-coffee-mountain-morning');
+const sauna = photo('crystal-peak-wood-fired-cedar-sauna-interior');
+const saunaDoor = photo('crystal-peak-cedar-sauna-stove-doorway');
+const berries = photo('crystal-peak-huckleberries-enamel-mug-woodpile');
+const meadow = photo('crystal-peak-fire-lookout-wildflower-meadow-summer');
+const milky = photo('crystal-peak-lookout-milky-way-over-pines');
+const glow = photo('crystal-peak-fire-lookout-glowing-at-night');
+const outhouse = photo('crystal-peak-log-outhouse-forest-path');
+const outhouseSnow = photo('crystal-peak-log-outhouse-snow-winter');
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'The Lookout', path: '/the-lookout/' },
+];
+const questions = faqByIds(lookoutFaqIds);
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+const schemaPhotos = [hero, bed, sauna, deck, glow, berries, outhouseSnow, coffee];
+const images = await Promise.all(
+  schemaPhotos.map(async (item) => {
+    const rendered = await getImage({
+      src: item.src,
+      width: Math.min(1200, item.src.width),
+      format: 'webp',
+      quality: 70,
+    });
+    return absUrl(origin, rendered.src);
+  }),
+);
+
+const offgrid = [
+  {
+    what: 'Toilet',
+    how: 'A private outhouse, a short path from the tower, with a dry or composting toilet. Sawdust or liners are provided.',
+    tip: 'Bring a headlamp for night trips.',
+  },
+  {
+    what: 'Water',
+    how: 'A summer gravity-fed line for dishes and the sauna shower. Drinking and cooking water is up to you.',
+    tip: 'Plan about a gallon per person per day.',
+  },
+  {
+    what: 'Power',
+    how: 'Small solar for lights and phone charging, weather permitting. No outlets.',
+    tip: 'Pack a battery bank.',
+  },
+  {
+    what: 'Heat',
+    how: 'A wood stove heats the cab fast. Firewood is supplied.',
+    tip: 'Bring a firestarter log if fire-building is new to you. Never leave the fire unattended.',
+  },
+  {
+    what: 'Food',
+    how: 'A cooler and a propane burner. The nearest store is in Fernwood and closes early.',
+    tip: 'Shop before the forest road. Bring ice.',
+  },
+  {
+    what: 'Connectivity',
+    how: 'No Wi-Fi. Cell service varies.',
+    tip: 'Download maps and your directions before you leave town.',
+  },
+  {
+    what: 'Getting up',
+    how: 'A steep quarter-mile 4WD driveway after about 4.5 miles of dirt road.',
+    tip: 'Low range, slow and steady.',
+  },
+  {
+    what: 'Winter',
+    how: 'Snow can start in late October and last into June. Access is by snow vehicle or on foot.',
+    tip: 'Read Getting here before you count on a winter arrival.',
+  },
+];
+
+const bring = [
+  'Drinking water',
+  'Ice',
+  'Groceries',
+  'Headlamp',
+  'Slip-on shoes',
+  'Layers',
+  'Warm gloves, extra socks, and waterproof boots in snow',
+  'Battery pack',
+  'Firestarter log',
+  'Swimsuit or towel for the sauna',
+  'Binoculars',
+  'A book',
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[
+    lodgingLd(origin, images),
+    { '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) },
+    { '@context': 'https://schema.org', ...faqLd(questions) },
+  ]}
+>
+  <PageHero
+    kicker="Fire tower cabin"
+    title="The Lookout: an off-grid fire tower stay for two."
+    lede="A restored 1959 cab, glass on every side, a wood stove in the middle, and a sauna in the trees below. The climb is the adventure. The stillness is why you stay."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section">
+    <div class="wrap-narrow">
+      <p>
+        Crystal Peak Lookout is a restored 1959 fire lookout cab, 14 by 14 feet, about 196 square feet, set about 25 feet above the forest floor. Glass on all sides, a wood stove in the middle, a bed under the windows, and a deck wrapped around the outside. It sleeps two.
+      </p>
+      <p>
+        This is an off-grid cabin in North Idaho, not a hotel room in the trees. The outhouse, the water you carry, and the steep driveway are part of the stay. They are written here so nothing about the place is a surprise.
+      </p>
+    </div>
+    <div class="wrap" style="margin-top:2rem">
+      <h2>At a glance</h2>
+      <dl class="specs">
+        <div>
+          <dt>Sleeps</dt>
+          <dd>Two guests, one bed.</dd>
+          <Placeholder>Bed size is not final. The previous listing called it a queen. A supply note mentioned a full mattress. Confirm before publishing a size.</Placeholder>
+        </div>
+        <div>
+          <dt>The cab</dt>
+          <dd>14 by 14 feet, about 25 feet up, two flights of steep stairs and a trapdoor. Not a fit for anyone who cannot climb stairs.</dd>
+        </div>
+        <div>
+          <dt>Heat</dt>
+          <dd>Glass-front wood stove. Firewood provided. Never leave it unattended.</dd>
+        </div>
+        <div>
+          <dt>Kitchen</dt>
+          <dd>Propane stove, pour-over coffee setup, kettle, basic pans, dishes, and a cooler. Bring ice.</dd>
+          <Placeholder>The stocked pantry is not confirmed. Do not promise a coffee brand, cocoa, oil, or snacks until the inventory is done.</Placeholder>
+        </div>
+        <div>
+          <dt>Sauna</dt>
+          <dd>Separate wood-fired cedar sauna with its own deck. Outdoor cold bucket shower in summer.</dd>
+        </div>
+        <div>
+          <dt>Toilet</dt>
+          <dd>Private outhouse about 50 feet from the tower.</dd>
+          <Placeholder>Toilet model is not final: a composting bucket and a dry-flush cartridge have both been described. Say “dry or composting” until one is confirmed.</Placeholder>
+        </div>
+        <div>
+          <dt>Power</dt>
+          <dd>Small solar for lights and phone charging. No outlets. Bring a battery pack.</dd>
+        </div>
+        <div>
+          <dt>Water</dt>
+          <dd>Summer gravity-fed line for dishes and the sauna shower. Not for drinking. Bring plenty of drinking water.</dd>
+        </div>
+        <div>
+          <dt>Connection</dt>
+          <dd>No Wi-Fi. Cell service at the lookout varies.</dd>
+          <Placeholder>Which carriers work at the cab is not confirmed.</Placeholder>
+        </div>
+        <div>
+          <dt>Pets</dt>
+          <dd>Policy not set.</dd>
+          <Placeholder>Previous rule was one dog, and most dogs need help on the second flight. Do not promise pets until the new policy is written.</Placeholder>
+        </div>
+        <div>
+          <dt>Parking</dt>
+          <dd>4WD required for the last quarter mile. Parking is about 50 feet from the tower.</dd>
+        </div>
+        <div>
+          <dt>House rules</dt>
+          <dd>Quiet. No smoking, including vaping. No parties or events.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack">
+      <div class="split">
+        <div>
+          <p class="kicker">The cab</p>
+          <h2>Windows on every side</h2>
+          <p>
+            Red trim, a cedar-and-wool interior, and a floor plan reworked in 2018 with a wood stove and a wraparound deck. The bed sits under the glass. The stove sits in the middle, which is how a 196-square-foot room stays warm.
+          </p>
+          <p>
+            You reach it by two flights of steep stairs and a trapdoor. Take your time with bags. The second flight is the one that makes people pause, and it is the reason this is a stay for people who can climb.
+          </p>
+        </div>
+        <Photo photo={bed} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+      <div class="split reverse">
+        <div>
+          <Photo photo={kitchenSummer} sizes="(min-width: 880px) 46vw, 100vw" caption="Summer light in the cab. The original file is 1280 pixels wide, so it stays in the column." />
+        </div>
+        <Photo photo={bedSummer} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="kicker">The deck</p>
+          <h2>Sunrise coffee above the treetops</h2>
+          <p>
+            Step out onto the red deck for sunrise coffee or sunset light over the forest. The railing is the edge of the view: ridgelines in winter, a green canopy in summer, and weather you can watch arrive.
+          </p>
+          <p><a href={withBase('/gallery/')}>More fire lookout photos</a></p>
+        </div>
+        <Photo photo={deck} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+      <div class="card-grid three">
+        <Photo photo={golden} sizes="(min-width: 800px) 30vw, 100vw" caption="Golden hour from the deck. Smaller original, shown at content width." />
+        <Photo photo={stairs} sizes="(min-width: 800px) 30vw, 100vw" caption="The red stair, looking down toward the forest floor." />
+        <Photo photo={glow} sizes="(min-width: 800px) 30vw, 100vw" />
+      </div>
+
+      <div class="split reverse">
+        <div>
+          <p class="kicker">Slow mornings</p>
+          <h2>The kitchen and the coffee</h2>
+          <p>
+            A small kitchen built for slow mornings: a hand-grind mill, a pour-over, enamel mugs, and a propane burner. It is not a place for a dinner party. It is a place for coffee while the trees drip.
+          </p>
+          <Placeholder>Confirm what the kitchen will actually be stocked with before promising coffee, tea, cocoa, oil, or spices.</Placeholder>
+        </div>
+        <div>
+          <Photo photo={kettle} sizes="(min-width: 880px) 46vw, 100vw" />
+          <div style="height:0.8rem"></div>
+          <Photo photo={coffee} sizes="(min-width: 880px) 46vw, 100vw" />
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="kicker">Heat, then cold</p>
+          <h2>The wood-fired sauna</h2>
+          <p>
+            A wood-fired cedar sauna sits in the trees below the tower. Heat it, steam, then cool off with the outdoor bucket shower, or with snow in winter. Plan 45 to 90 minutes to get it hot. No shoes, no food, and no pets inside. Use the silicone gloves on the door.
+          </p>
+          <Placeholder>Sauna capacity and safe operating limits are not confirmed. A torch and firestarter are described as provided; confirm both at the walkthrough. The deck fire pit in an older photo is not listed as a current amenity.</Placeholder>
+          <p><a href={withBase('/sauna/')}>The sauna, in more detail</a></p>
+        </div>
+        <div>
+          <Photo photo={sauna} sizes="(min-width: 880px) 46vw, 100vw" />
+          <div style="height:0.8rem"></div>
+          <Photo photo={saunaDoor} sizes="(min-width: 880px) 40vw, 70vw" />
+        </div>
+      </div>
+
+      <div class="split reverse">
+        <div>
+          <p class="kicker">The forest</p>
+          <h2>Private woods around the tower</h2>
+          <p>
+            Wander off the stair: huckleberries in summer, moose tracks in the snow, bluebird boxes in spring. There is no trail map and no promise of wildlife on a schedule. The woods are simply there, and they are the reason the night is dark.
+          </p>
+          <Placeholder>Acreage is not final. One figure is about 12 forested acres. An older listing said 13. Wait for the survey or the title before printing a number.</Placeholder>
+        </div>
+        <Photo photo={berries} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+      <Photo photo={meadow} sizes="(min-width: 900px) 70vw, 100vw" caption="The tower over summer wildflowers. Not used full-bleed: the file is 1280 pixels wide." />
+
+      <div class="split">
+        <div>
+          <p class="kicker">After dark</p>
+          <h2>Dark skies</h2>
+          <p>
+            Away from town lights the Milky Way is easy to find. Bring a blanket and turn the lamps off. A stargazing kit may be offered later. It is not for sale yet.
+          </p>
+          <p><a href={withBase('/stargazing/')}>Dark-sky notes for this deck</a></p>
+        </div>
+        <Photo photo={milky} sizes="(min-width: 880px) 46vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="off-grid">
+    <div class="wrap">
+      <p class="kicker">Said plainly</p>
+      <h2>Off-grid, honestly</h2>
+      <p class="lede" style="max-width:40rem">The part that makes it an adventure. None of this is hidden, because a surprise outhouse is not a good welcome.</p>
+      <div class="offgrid" style="margin-top:1.5rem">
+        {offgrid.map((row) => (
+          <article>
+            <h3>{row.what}</h3>
+            <p>{row.how}</p>
+            <p class="tip"><strong>Tip.</strong> {row.tip}</p>
+          </article>
+        ))}
+      </div>
+      <div class="card-grid" style="margin-top:1rem">
+        <Photo photo={outhouse} sizes="(min-width: 700px) 40vw, 100vw" caption="The log outhouse on its short forest path." />
+        <Photo photo={outhouseSnow} sizes="(min-width: 700px) 40vw, 100vw" />
+      </div>
+      <Placeholder>If the driveway is not for you, options are not defined yet. Do not promise a shuttle, a side-by-side pickup, or parking at the bottom until that is decided.</Placeholder>
+    </div>
+  </section>
+
+  <section class="section" id="what-to-bring" style="padding-top:0">
+    <div class="wrap">
+      <h2>What to bring</h2>
+      <ul class="checklist">
+        {bring.map((item) => <li>{item}</li>)}
+      </ul>
+      <Placeholder>Whether towels, linens, and bedding are provided is not confirmed. Until it is, guests should ask, and this list should not promise them.</Placeholder>
+    </div>
+  </section>
+
+  <section class="section" id="seasonal-access" style="padding-top:0">
+    <div class="wrap wrap-narrow">
+      <h2>Seasonal access</h2>
+      <p>
+        In the dry months the trip is a gravel forest road and then a steep 4WD driveway. In winter, snow can close that plan. The lookout can still be booked, and you should expect to finish the trip by snow vehicle or on foot. Nothing on this site promises a particular vehicle.
+      </p>
+      <p>
+        <a href={withBase('/getting-here/')}>Getting to the lookout</a> · <a href={withBase('/seasons/')}>What each season feels like</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="house-rules" style="padding-top:0">
+    <div class="wrap">
+      <h2>House rules</h2>
+      <ul class="checklist">
+        <li>The cab sleeps two.</li>
+        <li>Quiet stays only. No parties or events.</li>
+        <li>No smoking or vaping.</li>
+        <li>No hunting on the property.</li>
+        <li>Never leave the wood stove unattended.</li>
+        <li>Pack out trash.</li>
+        <li>The stairs are steep. Come only if you can climb them.</li>
+      </ul>
+      <Placeholder>These quiet-stay rules are carried forward so the page is not empty. The full set, including pets, minimum night, and check-in, will be reset in the booking system before launch.</Placeholder>
+    </div>
+  </section>
+
+  <section class="section" id="good-to-know" style="padding-top:0">
+    <div class="wrap wrap-narrow">
+      <h2>Good to know</h2>
+      <p>
+        The forest makes its own noise. Chipmunks in the walls of the day, deer, and, in hunting season, the sound of gunfire echoing from somewhere else. Holiday weekends can bring ATVs on the public roads nearby. None of that is a schedule.
+      </p>
+      <p>
+        Moose live in this country. Watch them from a distance. Bear sign is possible. Hunting is not allowed on the property.
+      </p>
+      <Placeholder>Do not add smoke or carbon monoxide alarms to this page until the units are installed. This site does not claim they are there.</Placeholder>
+    </div>
+  </section>
+
+  <section class="section" id="photos" style="padding-top:0">
+    <div class="wrap">
+      <h2>Photos of the fire tower cabin</h2>
+      <p>Select a photo to open it. People from an older shoot are held on the <a href={withBase('/gallery/#held')}>gallery page</a> until model releases are confirmed.</p>
+      <GalleryGrid photos={photosByUsage('public')} featured="crystal-peak-fire-lookout-tower-snowy-forest-winter" />
+    </div>
+  </section>
+
+  <section class="section" id="availability">
+    <div class="wrap">
+      <h2>Availability</h2>
+      <div id="availability-widget" class="widget-slot">
+        <p class="tbc">
+          <strong>Placeholder</strong>
+          The OwnerRez availability calendar is not connected yet. These empty days are not live availability and cannot be booked.
+        </p>
+        <!-- OWNERREZ CALENDAR: paste the availability widget snippet here. -->
+        <div class="calendar-fake" aria-hidden="true">
+          {Array.from({ length: 28 }).map(() => <span></span>)}
+        </div>
+      </div>
+      <noscript>
+        <p>The calendar needs JavaScript. Use the inquiry form on the booking page.</p>
+      </noscript>
+      <p style="margin-top:1rem"><a class="btn" href={withBase('/book/')} data-track="book">Check availability</a></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        {questions.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:1rem"><a href={withBase('/faq/')}>All fire lookout stay questions</a></p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { href: '/sauna/', title: 'The wood-fired sauna', text: 'How to heat it, and how to cool off after.' },
+      { href: '/getting-here/', title: 'Getting here', text: 'Gravel road, steep driveway, winter that depends on snow.' },
+      { href: '/history/', title: 'Fire lookout history', text: 'The 1959 cab, sold for a dollar and moved to Idaho.' },
+    ]}
+  />
+  <CtaBand />
+</Base>

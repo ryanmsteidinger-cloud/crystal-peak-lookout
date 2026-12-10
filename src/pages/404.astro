@@ -1,0 +1,21 @@
+---
+import { withBase } from '../lib/paths';
+import Base from '../layouts/Base.astro';
+
+const title = 'Page not found | Crystal Peak Lookout';
+const description = 'That page is not on the Crystal Peak Lookout site. Head back to the fire lookout, the history, or booking.';
+---
+
+<Base title={title} description={description} noindex>
+  <section class="section">
+    <div class="wrap wrap-narrow">
+      <p class="kicker">404</p>
+      <h1>This trail doesn’t go there.</h1>
+      <p class="lede">The page is missing. The tower is not.</p>
+      <div class="cta-row" style="margin-top:1.2rem">
+        <a class="btn" href={withBase('/')}>Back to the lookout</a>
+        <a class="btn btn-ink" href={withBase('/book/')}>Check availability</a>
+      </div>
+    </div>
+  </section>
+</Base>

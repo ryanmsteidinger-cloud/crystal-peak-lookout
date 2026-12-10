@@ -1,0 +1,144 @@
+---
+import { withBase, absUrl } from '../lib/paths';
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { websiteGraph } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  overlayHeader?: boolean;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  overlayHeader = false,
+  ogType = 'website',
+  noindex = false,
+  jsonLd = [],
+  ogImage = site.ogImage,
+  ogImageAlt = site.ogImageAlt,
+} = Astro.props;
+
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+const canonical = absUrl(origin, Astro.url.pathname);
+const imageUrl = absUrl(origin, ogImage);
+const blocks = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+const graph = websiteGraph(origin);
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={site.themeColor} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(site.ogImageWidth)} />
+    <meta property="og:image:height" content={String(site.ogImageHeight)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <slot name="head" />
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var save = conn && conn.saveData;
+        if (reduce || save) document.documentElement.classList.add('hold-motion');
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+    {blocks.filter(Boolean).map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <dialog class="lightbox" id="lightbox" aria-label="Expanded photo">
+      <div class="lightbox-bar">
+        <button type="button" data-lightbox-prev aria-label="Previous photo">Prev</button>
+        <button type="button" data-lightbox-close>Close</button>
+        <button type="button" data-lightbox-next aria-label="Next photo">Next</button>
+      </div>
+      <img alt="" width="1600" height="1066" />
+      <p></p>
+    </dialog>
+    <script>
+      const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-lightbox]')];
+      const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+      if (dialog && buttons.length) {
+        const img = dialog.querySelector('img');
+        const caption = dialog.querySelector('p');
+        let index = 0;
+        const show = (next: number) => {
+          index = (next + buttons.length) % buttons.length;
+          const button = buttons[index];
+          const source = button.querySelector('img');
+          if (!img || !source) return;
+          img.src = source.currentSrc || source.src;
+          img.alt = button.dataset.alt || source.alt;
+          if (caption) caption.textContent = [button.dataset.alt, button.dataset.note].filter(Boolean).join(' ');
+        };
+        buttons.forEach((button, buttonIndex) => {
+          button.addEventListener('click', () => {
+            show(buttonIndex);
+            dialog.showModal();
+          });
+        });
+        dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+        dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+        dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+        dialog.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight') show(index + 1);
+          if (event.key === 'ArrowLeft') show(index - 1);
+        });
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const tracked = target.closest('[data-track]');
+        if (!tracked) return;
+        const name = tracked.getAttribute('data-track');
+        const plausible = (window as Window & { plausible?: (eventName: string) => void }).plausible;
+        if (name && typeof plausible === 'function') plausible(name);
+      });
+    </script>
+  </body>
+</html>

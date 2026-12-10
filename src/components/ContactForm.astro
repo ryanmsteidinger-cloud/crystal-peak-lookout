@@ -1,0 +1,62 @@
+---
+interface Props {
+  id: string;
+  compact?: boolean;
+}
+const { id, compact = false } = Astro.props;
+---
+
+<form class="inquiry" id={id} action="#" method="post" novalidate>
+  <div class="form-row">
+    <label>
+      Name
+      <input name="name" type="text" autocomplete="name" required />
+    </label>
+    <label>
+      Email
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+  </div>
+  {compact ? null : (
+    <div class="form-row">
+      <label>
+        Arrive
+        <input name="arrive" type="date" />
+      </label>
+      <label>
+        Depart
+        <input name="depart" type="date" />
+      </label>
+    </div>
+  )}
+  {compact ? null : (
+    <label>
+      Guests
+      <input name="guests" type="number" min="1" max="2" value="2" />
+    </label>
+  )}
+  <label>
+    Message
+    <textarea name="message" required></textarea>
+  </label>
+  <button class="btn" type="submit">Send inquiry</button>
+  <p class="form-status" role="status" hidden></p>
+  <noscript>
+    <p class="tbc"><strong>Placeholder</strong> This form needs JavaScript and is not connected to an inbox yet.</p>
+  </noscript>
+</form>
+<script>
+  document.querySelectorAll('form.inquiry').forEach((form) => {
+    if (!(form instanceof HTMLFormElement) || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const status = form.querySelector('.form-status');
+      if (status) {
+        status.hidden = false;
+        status.textContent =
+          'Placeholder: this form does not send yet. A contact address will be added before launch, and then this note comes out.';
+      }
+    });
+  });
+</script>

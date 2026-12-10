@@ -1,0 +1,117 @@
+---
+import { withBase } from '../lib/paths';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+
+const title = 'Getting to Crystal Peak Lookout: 4WD and Winter';
+const description =
+  'Plan your trip to Crystal Peak Lookout near Fernwood, Idaho: gravel forest road, steep 4WD driveway, winter access and supplies.';
+
+const hero = photo('crystal-peak-lookout-snowshoe-approach-fire-tower');
+const summer = photo('crystal-peak-fire-lookout-summer-forest-tower');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Getting here', path: '/getting-here/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    kicker="Fernwood, Idaho"
+    title="Getting to Crystal Peak Lookout: a forest road, a steep climb, and a view worth it."
+    lede="The lookout is in the forested hills above Fernwood, in Benewah County in the Idaho Panhandle. This page is the shape of the trip. The pin and the gate notes come after you book."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section">
+    <div class="wrap history-layout">
+      <div class="stack">
+        <div>
+          <h2>The general area</h2>
+          <p>
+            Crystal Peak Lookout sits above Fernwood, a tiny community in Benewah County, roughly 20 miles from St. Maries, about 70 miles from Coeur d’Alene, and about two hours from Spokane. People also come from the St. Joe River valley and for a North Idaho weekend from Seattle or Boise. Those are approaches, not a promise about road time on a snow day.
+          </p>
+          <p>
+            The full directions come in your booking confirmation. This page tells you what the trip is like. The street address, any gate, and any lock are not published here.
+          </p>
+        </div>
+        <div>
+          <h2>Last stop for supplies</h2>
+          <p>
+            The Fernwood Mercantile is the last stop, and it closes early, around 6 pm. Buy ice, water, and groceries before you head up. Library Wi-Fi in the village, hours varying, is a last chance to download directions.
+          </p>
+        </div>
+        <div>
+          <h2>The forest road and the driveway</h2>
+          <p>
+            About 4.5 miles of well-kept gravel forest road. Most cars manage that part. Then the driveway: the last quarter mile is steep and rocky, with a sharp turn at the start. Four-wheel drive is required. Most guests go up in four-wheel-low, slowly. It is steep and rough.
+          </p>
+          <p>
+            You will lose cell service on the drive. Start your map about an hour out and save the directions page offline. There is some service at the lookout itself, and it varies.
+          </p>
+          <Placeholder>Whether a guest can park at the bottom and walk the last quarter mile is not confirmed. Do not offer it until it is.</Placeholder>
+        </div>
+        <div id="winter">
+          <h2>Winter access</h2>
+          <p>
+            Snow can start as early as October and last into June. Conditions are unpredictable. Plan to leave your vehicle at a snow-line meeting point and come the rest of the way by snow vehicle, or hike or snowshoe the last stretch. The lookout is not described as accessible all winter. Access depends on the snow and on whatever vehicle plan is actually in place.
+          </p>
+          <Placeholder>
+            Winter access method, price, and whether any shuttle runs are all open. A tracked snowcat appears in older photos and is not offered. A different tracked ride has been mentioned from the previous operation and is not confirmed, not priced, and not insured on this page. Do not promise either.
+          </Placeholder>
+          <p>
+            If snow keeps falling while you are in the cab, lower the lookout’s window flaps now and then to shed it. Bring warm gloves, extra socks, and waterproof boots.
+          </p>
+          <p><a href={withBase('/seasons/#winter')}>A winter night at the lookout</a></p>
+        </div>
+        <Photo photo={summer} sizes="(min-width: 800px) 60vw, 100vw" caption="The tower above summer forest, the dry-season version of the same climb. Shown at content width." />
+      </div>
+      <aside>
+        <svg class="area-map" viewBox="0 0 360 460" role="img" aria-labelledby="area-map-title area-map-desc">
+          <title id="area-map-title">General area around Fernwood, Idaho</title>
+          <desc id="area-map-desc">A schematic of Spokane, Coeur d’Alene, St. Maries, and Fernwood. It is not a property map and has no entrance pin.</desc>
+          <rect width="360" height="460" fill="#17211c"></rect>
+          <text x="24" y="36" fill="#f3ecdf" font-family="Georgia, serif" font-size="18">General area only</text>
+          <text x="24" y="58" fill="#c9bfb0" font-family="sans-serif" font-size="12">Not the driveway. Not a pin.</text>
+          <path d="M70 120 C 120 150, 150 140, 188 168 C 230 200, 250 250, 236 310" fill="none" stroke="#8d2e1e" stroke-width="2" stroke-dasharray="4 5"></path>
+          <g fill="#f3ecdf" font-family="sans-serif" font-size="14">
+            <circle cx="70" cy="120" r="5" fill="#e7b08a"></circle>
+            <text x="82" y="116">Spokane</text>
+            <text x="82" y="132" fill="#c9bfb0" font-size="11">about 2 hours</text>
+            <circle cx="188" cy="168" r="5" fill="#e7b08a"></circle>
+            <text x="200" y="164">Coeur d’Alene</text>
+            <text x="200" y="180" fill="#c9bfb0" font-size="11">about 70 miles</text>
+            <circle cx="210" cy="250" r="5" fill="#e7b08a"></circle>
+            <text x="222" y="246">St. Maries</text>
+            <text x="222" y="262" fill="#c9bfb0" font-size="11">roughly 20 miles</text>
+            <circle cx="236" cy="318" r="7" fill="#b7412c"></circle>
+            <text x="250" y="314">Fernwood</text>
+            <text x="250" y="330" fill="#c9bfb0" font-size="11">Benewah County</text>
+          </g>
+          <text x="24" y="420" fill="#c9bfb0" font-family="sans-serif" font-size="12">Idaho Panhandle · St. Joe River country</text>
+        </svg>
+        <p class="area-note">The mark is the town of Fernwood, not the tower. Driving times are approximations.</p>
+      </aside>
+    </div>
+  </section>
+  <Related
+    links={[
+      { href: '/the-lookout/#what-to-bring', title: 'What to bring', text: 'Water, a headlamp, layers, and ice.' },
+      { href: '/seasons/', title: 'Seasons', text: 'Winter snow, summer berries, and the months in between.' },
+      { href: '/book/', title: 'Book the stay', text: 'Dates, once the calendar is connected.' },
+    ]}
+  />
+  <CtaBand heading="The view is the reason for the road." text="Book direct when you are ready for a steep last quarter mile and a quiet cab." />
+</Base>

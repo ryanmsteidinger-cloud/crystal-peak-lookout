@@ -1,0 +1,125 @@
+---
+import { withBase } from '../lib/paths';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Placeholder from '../components/Placeholder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Related from '../components/Related.astro';
+import { photo } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+
+const title = 'Winter Fire Lookout Stay in North Idaho';
+const description =
+  'Snowshoes, a wood stove and a sauna in the snow: a winter night in a 1959 fire lookout in the Idaho forest.';
+
+const hero = photo('crystal-peak-fire-lookout-tower-snow-laden-trees-portrait');
+const winterWide = photo('crystal-peak-fire-tower-rental-winter-wide-portrait');
+const snowshoe = photo('crystal-peak-lookout-snowshoe-approach-fire-tower');
+const stove = photo('crystal-peak-lookout-fireplace-embers-foil-dinner');
+const summer = photo('crystal-peak-fire-lookout-wildflower-meadow-summer');
+const berries = photo('crystal-peak-huckleberries-enamel-mug-woodpile');
+const sunset = photo('crystal-peak-fire-lookout-sunset-deck-view');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Seasons', path: '/seasons/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    kicker="All year, not all the same road"
+    title="Four seasons at the fire lookout."
+    lede="Winter is snow and a wood stove. Summer is huckleberries and a long evening. The tower does not move. The way you reach it does."
+    crumbs={crumbs}
+    photo={hero}
+  />
+
+  <section class="section" id="winter">
+    <div class="wrap stack">
+      <div class="split">
+        <div>
+          <p class="kicker">Winter</p>
+          <h2>A winter fire lookout in the snow</h2>
+          <p>
+            Snow can start in October and linger into June. The cab gets small and bright: the stove, the wool, the trees heavy outside the glass. A sauna in that weather is the whole point of the climb. Heat, then snow, then heat again.
+          </p>
+          <p>
+            Access is the honest part. The gravel road is not a promise once the snow is deep. Plan to stop at the snow line and come the rest of the way by snow vehicle or on foot. Snowshoes are the version that does not depend on anyone else’s machine. A ride is not included, and no vehicle on this website is offered as transport.
+          </p>
+          <p>
+            Pack warm gloves, extra socks, and waterproof boots. If snow keeps falling, lower the window flaps now and then so the roof can shed it. Firewood is supplied. A firestarter log is still a good thing to bring.
+          </p>
+          <p><a href={withBase('/getting-here/#winter')}>Winter access, without a promise of a shuttle</a></p>
+        </div>
+        <Photo photo={winterWide} sizes="(min-width: 880px) 42vw, 80vw" />
+      </div>
+      <div class="card-grid">
+        <Photo photo={snowshoe} sizes="(min-width: 700px) 40vw, 100vw" caption="Snowshoes toward the tower. The person is seen from behind." />
+        <Photo photo={stove} sizes="(min-width: 700px) 40vw, 100vw" caption="Embers in the wood stove, the winter evening." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="summer" style="padding-top:0">
+    <div class="wrap split reverse">
+      <div>
+        <p class="kicker">Summer</p>
+        <h2>Huckleberries, long evenings, forest light</h2>
+        <p>
+          Summer is the easy version of the road and the generous version of the day. The driveway is still steep and still wants 4WD. After that, the hours are long, the huckleberries come on in the woods, and the deck stays warm into the evening. The sauna is there, and so is the cold bucket shower.
+        </p>
+        <p>
+          The cab is glass. On a hot afternoon it can warm up, and there are few opening windows. Come ready for that, or aim for the cooler ends of the day. A change to the ventilation is not something this page can claim.
+        </p>
+        <Placeholder>Confirm any window or ventilation work before softening the note about hot afternoons.</Placeholder>
+      </div>
+      <Photo photo={summer} sizes="(min-width: 880px) 46vw, 100vw" caption="Summer wildflowers under the tower. Contained, because the file is 1280 pixels wide." />
+    </div>
+    <div class="wrap" style="margin-top:1rem">
+      <Photo photo={berries} sizes="(min-width: 800px) 50vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="section" id="fall" style="padding-top:0">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Fall</p>
+        <h2>Tamarack gold and clear nights</h2>
+        <p>
+          September and October are the months people name when they want color and a dark sky. Western larch, the tamarack, turns gold in these hills. Nights crisp off. Hunting season is underway in the surrounding country. Hunting is not allowed on the property, and you may still hear shots from farther off.
+        </p>
+        <p>
+          Snow can arrive in October. Treat a late-fall booking as a maybe-winter arrival, and read the winter notes before you assume the driveway is bare.
+        </p>
+        <Placeholder>There is no autumn photograph in the current set. A tamarack shot is the one to add here.</Placeholder>
+      </div>
+      <Photo photo={sunset} sizes="(min-width: 880px) 46vw, 100vw" caption="Sunset from the deck. A summer frame standing in until a fall photo exists. Not full-bleed." />
+    </div>
+  </section>
+
+  <section class="section" id="spring" style="padding-top:0">
+    <div class="wrap wrap-narrow">
+      <p class="kicker">Spring</p>
+      <h2>Snowmelt, and bluebird boxes</h2>
+      <p>
+        Spring is the uncertain season. Snow can last into June, and the driveway follows the snow, not the calendar. Nest boxes on the property are for bluebirds when the season actually turns. It is a beautiful time if the road agrees with you, and a snowshoe trip if it does not.
+      </p>
+      <Placeholder>Spring access conditions are not written as a rule. Update this section from a real season of notes, not from a guess.</Placeholder>
+      <p><a href={withBase('/stargazing/')}>Dark skies once the nights are clear</a></p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { href: '/sauna/', title: 'Sauna in any season', text: 'Wood fire below the tower, cold air after.' },
+      { href: '/the-lookout/#what-to-bring', title: 'What to bring', text: 'The list changes with the snow.' },
+    ]}
+  />
+  <CtaBand heading="Pick a season, then check the road." text="Book direct for a winter fire lookout stay, or for a long summer evening. The calendar will show what is actually open." />
+</Base>

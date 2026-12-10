@@ -1,0 +1,65 @@
+---
+import { withBase } from '../../lib/paths';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Related from '../../components/Related.astro';
+import { journalIdeas } from '../../data/journal';
+import { breadcrumbLd } from '../../lib/seo';
+
+const title = 'Fire Lookout Guides | Crystal Peak Lookout';
+const description =
+  'Guides from a 1959 fire lookout near Fernwood, Idaho: its history, winter access, a wood-fired sauna, and dark skies.';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Journal', path: '/journal/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <section class="section" style="background:var(--forest); color:var(--cream)">
+    <div class="wrap wrap-narrow">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href={withBase('/')}>Home</a></li>
+          <li><span aria-current="page">Journal</span></li>
+        </ol>
+      </nav>
+      <p class="kicker">A content hub, started</p>
+      <h1>The lookout journal.</h1>
+      <p class="lede">
+        Notes for people searching for a fire lookout rental, a fire tower cabin, or what an off-grid stay in North Idaho actually is. The history of this cab is the long piece. The other guides below are either already on the site or marked as planned.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p>
+        Forest Service lookouts and private lookouts answer different searches. This journal is for the private one: a relocated 1959 Washington cab, a sauna, a wood stove, and a driveway that asks for 4WD. New essays will be added as real pages, not as empty titles. Planned items are labeled and do not have their own URLs yet.
+      </p>
+      <div class="love-grid" style="margin-top:1.5rem">
+        {journalIdeas.map((idea) => (
+          <article class="love-card">
+            <h2>
+              {idea.href ? <a href={withBase(idea.href)}>{idea.title}</a> : idea.title}
+              {idea.status === 'planned' && <span class="planned">Planned</span>}
+            </h2>
+            <p>{idea.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Related
+    links={[
+      { href: '/history/', title: 'Fire lookout history', text: 'Stranger Mountain to this Idaho ridge, with sources.' },
+      { href: '/faq/', title: 'Stay FAQ', text: 'The practical questions, in one place.' },
+    ]}
+  />
+  <CtaBand />
+</Base>
