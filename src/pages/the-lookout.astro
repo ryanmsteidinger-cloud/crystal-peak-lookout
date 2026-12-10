@@ -56,12 +56,12 @@ const images = await Promise.all(
 const offgrid = [
   {
     what: 'Toilet',
-    how: 'A private outhouse, a short path from the tower, with a dry or composting toilet. Sawdust or liners are provided.',
+    how: 'A private log outhouse about 50 feet down the path, with a sit-down dry or composting toilet. Sawdust or liners are provided.',
     tip: 'Bring a headlamp for night trips.',
   },
   {
     what: 'Water',
-    how: 'A summer gravity-fed line for dishes and the sauna shower. Drinking and cooking water is up to you.',
+    how: 'In summer a gravity-fed line supplies untreated water for dishes and the sauna bucket shower. It is not for drinking, and it may be dry or frozen outside summer.',
     tip: 'Plan about a gallon per person per day.',
   },
   {
@@ -109,6 +109,8 @@ const bring = [
   'Swimsuit or towel for the sauna',
   'Binoculars',
   'A book',
+  'Hard-sided containers for food',
+  'A sky app, downloaded before you lose signal',
 ];
 ---
 
@@ -156,7 +158,7 @@ const bring = [
         </div>
         <div>
           <dt>Kitchen</dt>
-          <dd>Propane stove, pour-over coffee setup, kettle, basic pans, dishes, and a cooler. Bring ice.</dd>
+          <dd>Propane stove, pour-over coffee setup, kettle, basic pans, dishes, and a cooler. Bring ice. The burner is a one-burner propane camp stove on a stone surface, so trivets go under hot pans. The kettle boils water, and coffee is a Chemex pour-over, with a can opener, cutlery, mugs, and plates.</dd>
           <Placeholder>The stocked pantry is not confirmed. Do not promise a coffee brand, cocoa, oil, or snacks until the inventory is done.</Placeholder>
         </div>
         <div>
@@ -166,7 +168,7 @@ const bring = [
         <div>
           <dt>Toilet</dt>
           <dd>Private outhouse about 50 feet from the tower.</dd>
-          <Placeholder>Toilet model is not final: a composting bucket and a dry-flush cartridge have both been described. Say “dry or composting” until one is confirmed.</Placeholder>
+          <Placeholder>The previous guidebook describes a sit-down composting bucket with sawdust and biodegradable bags, emptied into a compost bin behind the outhouse. A dry-flush cartridge was also mentioned elsewhere. Confirm which is installed before removing this note.</Placeholder>
         </div>
         <div>
           <dt>Power</dt>
@@ -174,7 +176,7 @@ const bring = [
         </div>
         <div>
           <dt>Water</dt>
-          <dd>Summer gravity-fed line for dishes and the sauna shower. Not for drinking. Bring plenty of drinking water.</dd>
+          <dd>In summer a gravity-fed line supplies untreated water for dishes and the sauna bucket shower. It is not for drinking, and it may be dry or frozen outside summer. Bring all the drinking and cooking water you need.</dd>
         </div>
         <div>
           <dt>Connection</dt>
@@ -242,7 +244,7 @@ const bring = [
           <p class="kicker">Slow mornings</p>
           <h2>The kitchen and the coffee</h2>
           <p>
-            A small kitchen built for slow mornings: a hand-grind mill, a pour-over, enamel mugs, and a propane burner. It is not a place for a dinner party. It is a place for coffee while the trees drip.
+            A small kitchen built for slow mornings: a hand-grind mill, a pour-over, enamel mugs, and a propane burner. It is not a place for a dinner party. It is a place for coffee while the trees drip. The burner is a one-burner propane camp stove that lives on a stone surface, so trivets are used under hot pans. The kettle is for boiling water; coffee is a Chemex pour-over. There is a can opener, cutlery, mugs, plates and basic pans.
           </p>
           <Placeholder>Confirm what the kitchen will actually be stocked with before promising coffee, tea, cocoa, oil, or spices.</Placeholder>
         </div>
@@ -260,7 +262,7 @@ const bring = [
           <p>
             A wood-fired cedar sauna sits in the trees below the tower. Heat it, steam, then cool off with the outdoor bucket shower, or with snow in winter. Plan 45 to 90 minutes to get it hot. No shoes, no food, and no pets inside. Use the silicone gloves on the door.
           </p>
-          <Placeholder>Sauna capacity and safe operating limits are not confirmed. A torch and firestarter are described as provided; confirm both at the walkthrough. The deck fire pit in an older photo is not listed as a current amenity.</Placeholder>
+          <Placeholder>Sauna capacity and safe operating limits are not confirmed. A propane torch is described in the original guidebook as kept at the sauna; that guidebook asks guests to bring their own firestarter log. Confirm both at the walkthrough. The deck fire pit in an older photo is not listed as a current amenity.</Placeholder>
           <p><a href={withBase('/sauna/')}>The sauna, in more detail</a></p>
         </div>
         <div>
@@ -361,7 +363,7 @@ const bring = [
     <div class="wrap wrap-narrow">
       <h2>Good to know</h2>
       <p>
-        The forest makes its own noise. Chipmunks in the walls of the day, deer, and, in hunting season, the sound of gunfire echoing from somewhere else. Holiday weekends can bring ATVs on the public roads nearby. None of that is a schedule.
+        The forest makes its own noise. Chipmunks in the walls of the day, deer, and, in hunting season, the sound of gunfire echoing from somewhere else. Holiday weekends can bring ATVs on the public roads nearby. None of that is a schedule. A heavy huffing at night is most likely a deer warning others away from her young. Gunshots echo in these mountains and sound closer than they are. Chipmunks are louder than their size suggests, so keep food and trash put away. Hunting season runs through the autumn in the surrounding country.
       </p>
       <p>
         Moose live in this country. Watch them from a distance. Bear sign is possible. Hunting is not allowed on the property.

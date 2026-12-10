@@ -26,13 +26,13 @@ export const faq: FaqItem[] = [
     id: 'bathroom',
     question: 'Is there a bathroom?',
     answer:
-      'There is a private outhouse about 50 feet from the tower, with a dry or composting toilet, and sawdust or liners are provided. There is no indoor plumbing. In summer a cold outdoor bucket shower sits by the sauna.',
+      'There is a private log outhouse about 50 feet down the path from the tower. It is a sit-down dry or composting toilet. Sawdust or liners are provided, and a clean setup is ready for your arrival. There is no indoor plumbing. In summer a cold outdoor bucket shower sits by the sauna.',
   },
   {
     id: 'water',
     question: 'Is there running water?',
     answer:
-      'No drinking water comes from a tap. In summer a gravity-fed line supplies water for dishes and the sauna shower, and that water is not for drinking. Bring your own drinking and cooking water, about a gallon per person per day.',
+      'No drinking water comes from a tap. In summer a gravity-fed line supplies untreated water for dishes and the sauna bucket shower. It is not for drinking, and it may be dry or frozen outside summer, so bring all the drinking and cooking water you need, about a gallon per person per day.',
   },
   {
     id: 'power',
@@ -50,7 +50,7 @@ export const faq: FaqItem[] = [
     id: 'sauna',
     question: 'How does the sauna work?',
     answer:
-      'It is a separate wood-fired cedar sauna in the trees below the tower, and it takes about 45 to 90 minutes to heat. Firewood and a starter are provided. Cool off with the outdoor bucket shower in summer, or with snow in winter. Shoes, food, and pets stay outside, and you use the silicone gloves on the door.',
+      'It is a separate wood-fired cedar sauna in the trees below the tower, and it takes about 45 to 90 minutes to heat. Firewood is provided. If you are not confident starting a fire, bring a firestarter log. Cool off with the outdoor bucket shower in summer, or with snow in winter. Shoes, food, and pets stay outside, and you use the silicone gloves on the door.',
   },
   {
     id: 'winter',
@@ -86,7 +86,7 @@ export const faq: FaqItem[] = [
     id: 'safety',
     question: 'Is it safe? What about fire and wildlife?',
     answer:
-      'The property has a fire extinguisher and a first aid kit. Keep the wood stove attended, and carry a headlamp for the path to the outhouse. Moose, deer, and possibly bears live nearby; watch them from a distance. Hunting is not allowed on the property, though the surrounding woods see hunting in autumn.',
+      'The property has a fire extinguisher and a first aid kit. Keep the wood stove attended, and carry a headlamp for the path to the outhouse. If you light a fire, drown every ember and stir until the hissing stops, because if it is too hot to touch it is too hot to leave. Fire restrictions can apply in summer, so check them before you travel. Moose, deer, and possibly bears live nearby; watch them from a distance. Hunting is not allowed on the property, though the surrounding woods see hunting in autumn.',
   },
   {
     id: 'historic',
