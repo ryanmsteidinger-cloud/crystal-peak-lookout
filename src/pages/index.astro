@@ -6,7 +6,7 @@ import Photo from '../components/Photo.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { photo } from '../data/photos';
 import { lodgingLd } from '../lib/seo';
-import { site } from '../data/site';
+import Badge from '../components/Badge.astro';
 
 const title = 'Fire Lookout Rental in Idaho | Crystal Peak Lookout';
 const description =
@@ -80,7 +80,7 @@ const day = [
         <source srcset={withBase('/hero/crystal-peak-fire-lookout-hero-poster.webp')} type="image/webp" />
         <img
           src={withBase('/hero/crystal-peak-fire-lookout-hero-poster.jpg')}
-          alt={site.ogImageAlt}
+          alt="Red 1959 fire lookout tower rising above snow-covered evergreens in North Idaho in winter"
           width="1920"
           height="1080"
           fetchpriority="high"
@@ -105,6 +105,12 @@ const day = [
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
+      <Badge
+        variant="color"
+        class="hero-badge"
+        alt="Crystal Peak Lookout badge, Fernwood, Idaho, established 1959"
+        sizes="(min-width: 980px) 152px, 112px"
+      />
       <p class="kicker">Near Fernwood, North Idaho</p>
       <h1>Sleep in a 1959 Fire Lookout in the Idaho Mountains</h1>
       <p class="lede">

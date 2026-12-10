@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../lib/paths';
 import { nav } from '../data/site';
+import Badge from './Badge.astro';
 
 interface Props {
   overlay?: boolean;
@@ -13,19 +14,12 @@ const current = (href: string) => (path === withBase(href) ? 'page' : undefined)
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-overlay={overlay ? 'true' : 'false'}>
   <div class="header-bar">
     <a class="brand" href={withBase('/')}>
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="10" fill="#1c2822"></rect>
-        <path d="M9 23h46l-5.5-7H14.5z" fill="#f3ecdf"></path>
-        <rect x="11" y="23" width="42" height="13" fill="#b7412c"></rect>
-        <rect x="14.5" y="26" width="35" height="6" fill="#f6f1e7"></rect>
-        <path d="M8 36h48v2.2H8z" fill="#8d2e1e"></path>
-        <path d="M20 38.2 L15 56 M44 38.2 L49 56 M27 38.2 L25 56 M37 38.2 L39 56" stroke="#f3ecdf" stroke-width="2.1" fill="none"></path>
-        <path d="M17 48.5h30" stroke="#f3ecdf" stroke-width="1.7"></path>
-      </svg>
-      <span>
-        <span class="brand-name">Crystal Peak</span>
-        <span class="brand-sub">Lookout</span>
-      </span>
+      <Badge
+        variant="green-white"
+        class="brand-badge"
+        alt="Crystal Peak Lookout"
+        sizes="(min-width: 980px) 68px, 54px"
+      />
     </a>
     <nav id="site-nav" class="primary-nav" aria-label="Primary">
       <button type="button" class="nav-close">Close</button>

@@ -34,7 +34,7 @@ export function faqLd(items: FaqItem[]) {
 }
 
 export function websiteGraph(origin: URL) {
-  const url = origin.href.endsWith('/') ? origin.href : `${origin.href}/`;
+  const url = absUrl(origin, '/');
   return {
     '@context': 'https://schema.org',
     '@graph': [

@@ -1,0 +1,33 @@
+---
+import { withBase } from '../lib/paths';
+
+interface Props {
+  variant: 'color' | 'green' | 'green-white';
+  class?: string;
+  alt: string;
+  sizes: string;
+}
+
+const { variant, class: className, alt, sizes } = Astro.props;
+const file = variant === 'color' ? 'badge-color' : variant === 'green' ? 'badge-green' : 'badge-green-white';
+const webp = [160, 320, 640]
+  .map((size) => `${withBase(`/brand/${file}-${size}.webp`)} ${size}w`)
+  .join(', ');
+const png = [160, 320, 640]
+  .map((size) => `${withBase(`/brand/${file}-${size}.png`)} ${size}w`)
+  .join(', ');
+---
+
+<picture>
+  <source type="image/webp" srcset={webp} sizes={sizes} />
+  <img
+    class={className}
+    src={withBase(`/brand/${file}-320.png`)}
+    srcset={png}
+    sizes={sizes}
+    width="975"
+    height="1002"
+    alt={alt}
+    decoding="async"
+  />
+</picture>

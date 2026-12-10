@@ -30,7 +30,7 @@ export const site = {
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt:
-    'Red 1959 fire lookout tower rising above snow-covered evergreens in North Idaho in winter',
+    'Crystal Peak Lookout badge on cream: a fire lookout tower, Fernwood, Idaho, established 1959',
   email: null as string | null,
   phone: null as string | null,
 };

@@ -200,23 +200,14 @@ a:hover { color: var(--ember); }
   margin-right: auto;
 }
 .brand:hover { color: inherit; }
-.brand svg { width: 2.35rem; height: 2.35rem; flex: none; }
-.brand-name {
+.brand-badge {
+  width: auto;
+  max-width: none;
+  height: 3.35rem;
   display: block;
-  font-family: var(--serif);
-  font-weight: 560;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
-  line-height: 1;
 }
-.brand-sub {
-  display: block;
-  margin-top: 0.18rem;
-  font-size: 0.68rem;
-  font-weight: 680;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.8;
+@media (min-width: 980px) {
+  .brand-badge { height: 4.15rem; }
 }
 .primary-nav {
   display: none;
@@ -395,6 +386,16 @@ html.hold-motion .hero-video { display: none; }
   padding-bottom: 4.5rem;
   max-width: 46rem;
   margin-left: max(1rem, calc((100% - var(--wrap)) / 2));
+}
+.hero-badge {
+  width: 7rem;
+  max-width: none;
+  height: auto;
+  margin: 0 0 0.95rem;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.4));
+}
+@media (min-width: 980px) {
+  .hero-badge { width: 9.5rem; }
 }
 .hero .kicker { color: #f0d7bf; }
 .hero .kicker::before { background: #e7b08a; }
@@ -831,6 +832,14 @@ html.hold-motion .hero-video { display: none; }
   padding: 3.5rem 0 2rem;
 }
 .site-footer a { color: #f0c9a0; }
+.footer-mark { display: inline-block; line-height: 0; }
+.footer-mark:hover { opacity: 0.92; }
+.footer-badge {
+  width: 5.25rem;
+  max-width: none;
+  height: auto;
+  margin: 0 0 0.85rem;
+}
 .footer-grid { display: grid; gap: 2rem; }
 @media (min-width: 860px) {
   .footer-grid { grid-template-columns: 1.3fr 0.7fr 1fr; }
