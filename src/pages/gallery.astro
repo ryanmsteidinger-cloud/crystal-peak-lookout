@@ -18,26 +18,15 @@ const crumbs = [
 ];
 const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
 
-/** Homepage afternoon card only. An identifiable guest, not part of the gallery. */
-const galleryPhotos = allPhotos.filter(
-  (item) => item.id !== 'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
-);
-
 const galleryImages = await Promise.all(
-  galleryPhotos.map(async (item) => {
+  allPhotos.map(async (item) => {
     const rendered = await getImage({
       src: item.src,
       width: Math.min(1200, item.src.width),
       format: 'webp',
       quality: 65,
     });
-    const note = [
-      item.alt,
-      item.usage === 'model-release' ? 'Pending model-release confirmation.' : '',
-      item.note ?? '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+    const note = [item.alt, item.note ?? ''].filter(Boolean).join(' ');
     return {
       url: absUrl(origin, rendered.src),
       caption: note,
@@ -79,18 +68,6 @@ const galleryImages = await Promise.all(
         <h2>Earlier seasons, not a current promise</h2>
         <Placeholder>These frames stay in the archive so they are not lost. They are not amenities. The snowcat is not offered as winter transport. The fire pit is not listed as something on the deck today.</Placeholder>
         <GalleryGrid photos={photosByUsage('unconfirmed')} />
-      </div>
-
-      <div class="hold-block" id="held">
-        <h2>Held for model-release confirmation</h2>
-        <Placeholder>
-          These photos show identifiable people from a February 2019 shoot. They stay off the marketing pages until image rights and model releases are confirmed. Do not use them in ads before that.
-        </Placeholder>
-        <GalleryGrid
-          photos={photosByUsage('model-release').filter(
-            (item) => item.id !== 'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
-          )}
-        />
       </div>
 
       <p class="caption" style="margin-top:1.5rem">Photographer credit is not yet assigned. Several summer, sauna, and night frames have no higher-resolution original than 1280 pixels on the long edge.</p>

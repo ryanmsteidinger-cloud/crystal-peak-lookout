@@ -5,7 +5,7 @@ const modules = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*
   eager: true,
 });
 
-export type PhotoUsage = 'public' | 'unconfirmed' | 'model-release';
+export type PhotoUsage = 'public' | 'unconfirmed';
 
 export interface Photo {
   id: string;
@@ -29,24 +29,17 @@ const meta: Record<string, { category: string; usage?: PhotoUsage; note?: string
   'crystal-peak-fire-lookout-tower-snow-laden-trees-portrait': { category: 'Tower' },
   'crystal-peak-fire-tower-rental-winter-wide-portrait': { category: 'Tower' },
   'crystal-peak-lookout-snowshoe-approach-fire-tower': { category: 'Tower' },
-  'crystal-peak-fire-tower-steel-legs-detail': {
-    category: 'Tower',
-    usage: 'model-release',
-    note: 'A person is visible on the deck. Held until a model release is confirmed.',
-  },
+  'crystal-peak-fire-tower-steel-legs-detail': { category: 'Tower' },
   'crystal-peak-fire-lookout-summer-forest-tower': { category: 'Tower' },
   'crystal-peak-fire-lookout-wildflower-meadow-summer': { category: 'Tower' },
-  'crystal-peak-lookout-wraparound-deck-snow': { category: 'Deck', usage: 'model-release' },
-  'crystal-peak-fire-lookout-deck-railing-winter-view': { category: 'Deck', usage: 'model-release' },
+  'crystal-peak-lookout-wraparound-deck-snow': { category: 'Deck' },
+  'crystal-peak-fire-lookout-deck-railing-winter-view': { category: 'Deck' },
   'crystal-peak-lookout-deck-golden-hour-forest-view': { category: 'Deck' },
   'crystal-peak-fire-lookout-sunset-deck-view': { category: 'Deck' },
   'crystal-peak-fire-tower-stairs-climb': { category: 'Tower' },
   'crystal-peak-lookout-winter-sunset-ridgeline': { category: 'Deck' },
   'crystal-peak-fire-lookout-interior-wood-stove-windows': { category: 'Interior' },
-  'crystal-peak-lookout-interior-wood-stove-firewood-storage': {
-    category: 'Interior',
-    usage: 'model-release',
-  },
+  'crystal-peak-lookout-interior-wood-stove-firewood-storage': { category: 'Interior' },
   'crystal-peak-lookout-bed-striped-blanket-windows': { category: 'Interior' },
   'crystal-peak-lookout-bed-summer-light-forest-views': { category: 'Interior' },
   'crystal-peak-fire-lookout-cab-stove-kitchen-summer': { category: 'Interior' },
@@ -59,6 +52,7 @@ const meta: Record<string, { category: string; usage?: PhotoUsage; note?: string
   'crystal-peak-wood-fired-cedar-sauna-interior': { category: 'Sauna' },
   'crystal-peak-cedar-sauna-stove-doorway': { category: 'Sauna' },
   'crystal-peak-sauna-cabin-forest-sunbeam': { category: 'Sauna' },
+  'crystal-peak-cedar-sauna-interior-benches-heater': { category: 'Sauna' },
   'crystal-peak-sauna-cedar-wall-salt-lamps-thermometer': { category: 'Sauna' },
   'crystal-peak-fire-pit-adirondack-chairs-deck': {
     category: 'Sauna',
@@ -81,18 +75,11 @@ const meta: Record<string, { category: string; usage?: PhotoUsage; note?: string
   'crystal-peak-lookout-reading-nook-books-windows': { category: 'Interior' },
   'crystal-peak-snowcat-cozy-plaid-blanket-winter-ride': {
     category: 'Winter access',
-    usage: 'model-release',
+    usage: 'unconfirmed',
     note: SNOWCAT_NOTE,
   },
-  'crystal-peak-couple-lookout-bed-mountain-getaway': {
-    category: 'Interior',
-    usage: 'model-release',
-  },
-  'crystal-peak-lookout-guest-relaxing-bed-snowy-windows': {
-    category: 'Interior',
-    usage: 'model-release',
-    note: 'A guest is identifiable. Used on the homepage afternoon card only, until a model release is confirmed.',
-  },
+  'crystal-peak-couple-lookout-bed-mountain-getaway': { category: 'Interior' },
+  'crystal-peak-lookout-guest-relaxing-bed-snowy-windows': { category: 'Interior' },
 };
 
 const alts = altText as Record<string, string>;
@@ -144,6 +131,7 @@ const order = [
   'crystal-peak-couple-lookout-bed-mountain-getaway',
   'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
   'crystal-peak-sauna-cabin-forest-sunbeam',
+  'crystal-peak-cedar-sauna-interior-benches-heater',
   'crystal-peak-wood-fired-cedar-sauna-interior',
   'crystal-peak-cedar-sauna-stove-doorway',
   'crystal-peak-sauna-cedar-wall-salt-lamps-thermometer',

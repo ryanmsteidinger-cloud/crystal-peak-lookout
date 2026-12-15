@@ -17,7 +17,7 @@ const { photos, featured } = Astro.props;
         class:list={['shot', { portrait: item.src.height > item.src.width }]}
         data-lightbox
         data-alt={item.alt}
-        data-note={[item.note, item.usage === 'model-release' ? 'Pending model-release confirmation.' : ''].filter(Boolean).join(' ')}
+        data-note={item.note ?? ''}
       >
         <Picture
           src={item.src}
@@ -31,12 +31,7 @@ const { photos, featured } = Astro.props;
           decoding="async"
         />
       </button>
-      {(item.note || item.usage === 'model-release') && (
-        <p class="shot-note">
-          {item.usage === 'model-release' && 'Pending model-release confirmation. '}
-          {item.note}
-        </p>
-      )}
+      {item.note && <p class="shot-note">{item.note}</p>}
     </div>
   ))}
 </div>
