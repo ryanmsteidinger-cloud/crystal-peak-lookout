@@ -41,4 +41,5 @@ export const nav = [
   { href: '/seasons/', label: 'Seasons' },
   { href: '/getting-here/', label: 'Getting here' },
   { href: '/faq/', label: 'FAQ' },
+  { href: '/reviews/', label: 'Reviews' },
 ] as const;

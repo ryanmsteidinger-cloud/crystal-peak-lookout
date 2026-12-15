@@ -67,7 +67,7 @@ Reduced motion and data-saver mode leave the poster up and do not play the video
 
 ## Drop in the OwnerRez widget
 
-OwnerRez is the booking engine this site is built for (see `docs/source-briefs/booking-options.md`). It syncs with a new Airbnb listing. Nothing from a previous listing carries over.
+OwnerRez is the booking engine this site is built for (see `docs/source-briefs/booking-options.md`). It syncs with a new Airbnb listing. Booking history and ratings from a previous listing do not carry over. Guest words already published on `/reviews/` stay.
 
 1. In OwnerRez, copy the **Book Now** widget embed.
 2. Open `src/pages/book.astro`. Inside `<div id="booking-widget">`, paste the snippet under the `OWNERREZ WIDGET` comment. Remove the `<Placeholder>` block and the fake calendar above the comment. Leave the `id="booking-widget"` on the wrapper.
@@ -96,7 +96,7 @@ Click tracking is a no-op until you add Plausible (or similar). Book links use `
 These are easy to add by accident. Leave them out until they are true, and some of them never belong on the site.
 
 - A street address, GPS pin of the driveway, gate instructions, lock or padlock codes, caretaker names or phone numbers
-- Review counts, star ratings, Superhost, Guest Favorite, or any claim that a previous Airbnb listing’s reviews belong to this site
+- Review counts, star ratings, Superhost, Guest Favorite, `aggregateRating`, or Review JSON-LD. `/reviews/` quotes guest words verbatim and does not add those.
 - The previous host’s name, other properties, or “as seen in” press
 - A nightly rate, until it is set in OwnerRez
 - Smoke or carbon monoxide alarms (install them first, then add one sentence)

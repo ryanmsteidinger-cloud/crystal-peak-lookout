@@ -104,7 +104,7 @@ export const faq: FaqItem[] = [
     id: 'airbnb',
     question: 'Can I book on Airbnb instead?',
     answer:
-      'A new Airbnb listing is planned, on a new host account, and the link will be added here once that listing exists. Booking direct on this site is what this page is built for. Any perk for booking direct is still to be decided. Reviews from a previous listing do not carry over.',
+      'A new Airbnb listing is planned, on a new host account, and the link will be added here once that listing exists. Booking direct on this site is what this page is built for. Any perk for booking direct is still to be decided. Guest reviews from stays at the lookout are on the reviews page. This site does not publish a rating or a review count.',
   },
 ];
 
