@@ -88,6 +88,11 @@ const meta: Record<string, { category: string; usage?: PhotoUsage; note?: string
     category: 'Interior',
     usage: 'model-release',
   },
+  'crystal-peak-lookout-guest-relaxing-bed-snowy-windows': {
+    category: 'Interior',
+    usage: 'model-release',
+    note: 'A guest is identifiable. Used on the homepage afternoon card only, until a model release is confirmed.',
+  },
 };
 
 const alts = altText as Record<string, string>;
@@ -137,6 +142,7 @@ const order = [
   'crystal-peak-lookout-pour-over-coffee-mountain-morning',
   'crystal-peak-lookout-fireplace-embers-foil-dinner',
   'crystal-peak-couple-lookout-bed-mountain-getaway',
+  'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
   'crystal-peak-sauna-cabin-forest-sunbeam',
   'crystal-peak-wood-fired-cedar-sauna-interior',
   'crystal-peak-cedar-sauna-stove-doorway',

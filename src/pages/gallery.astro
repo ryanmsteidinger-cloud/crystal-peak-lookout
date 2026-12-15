@@ -18,8 +18,13 @@ const crumbs = [
 ];
 const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
 
+/** Homepage afternoon card only. An identifiable guest, not part of the gallery. */
+const galleryPhotos = allPhotos.filter(
+  (item) => item.id !== 'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
+);
+
 const galleryImages = await Promise.all(
-  allPhotos.map(async (item) => {
+  galleryPhotos.map(async (item) => {
     const rendered = await getImage({
       src: item.src,
       width: Math.min(1200, item.src.width),
@@ -81,7 +86,11 @@ const galleryImages = await Promise.all(
         <Placeholder>
           These photos show identifiable people from a February 2019 shoot. They stay off the marketing pages until image rights and model releases are confirmed. Do not use them in ads before that.
         </Placeholder>
-        <GalleryGrid photos={photosByUsage('model-release')} />
+        <GalleryGrid
+          photos={photosByUsage('model-release').filter(
+            (item) => item.id !== 'crystal-peak-lookout-guest-relaxing-bed-snowy-windows',
+          )}
+        />
       </div>
 
       <p class="caption" style="margin-top:1.5rem">Photographer credit is not yet assigned. Several summer, sauna, and night frames have no higher-resolution original than 1280 pixels on the long edge.</p>
