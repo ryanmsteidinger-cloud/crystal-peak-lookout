@@ -95,7 +95,6 @@ export function lodgingLd(origin: URL, images: string[]) {
     amenityFeature: [
       amenity('Wood stove'),
       amenity('Wood-fired sauna'),
-      amenity('Mountain view'),
       amenity('Free parking'),
     ],
     containsPlace: {
