@@ -22,7 +22,7 @@ export const journalIdeas: JournalIdea[] = [
   {
     title: 'How a fire lookout works',
     summary: 'Smoke, a fire finder, radio calls, and why the cab is glass on every side.',
-    href: '/history/#how-a-historic-fire-lookout-works',
+    href: '/history/#how-a-historic-fire-lookout-worked',
     status: 'published',
   },
   {
