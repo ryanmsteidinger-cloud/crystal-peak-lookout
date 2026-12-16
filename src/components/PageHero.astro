@@ -11,11 +11,12 @@ interface Props {
   crumbs: Crumb[];
   photo?: PhotoType;
   priority?: boolean;
+  compact?: boolean;
 }
-const { kicker, title, lede, crumbs, photo, priority = true } = Astro.props;
+const { kicker, title, lede, crumbs, photo, priority = true, compact = false } = Astro.props;
 ---
 
-<header class="page-hero">
+<header class:list={['page-hero', { 'is-compact': compact }]}>
   <div class="page-hero-copy">
     <nav aria-label="Breadcrumb">
       <ol class="crumbs">

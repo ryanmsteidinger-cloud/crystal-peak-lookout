@@ -61,11 +61,13 @@ const published = '2026-12-07';
     lede="This isn’t a replica. The cab you sleep in is a real Washington Department of Natural Resources fire lookout, built in 1959 on Stranger Mountain near Chewelah, Washington, and moved to Idaho 24 years later for a dollar."
     crumbs={crumbs}
     photo={hero}
+    compact
   />
 
   <article class="section">
-    <div class="wrap history-layout">
-      <div>
+    <div class="wrap history-body">
+      <div class="history-columns">
+        <div>
         <p class="kicker">Timeline</p>
         <h2>From a Washington peak to an Idaho ridge</h2>
         <ol class="timeline">
@@ -117,38 +119,27 @@ const published = '2026-12-07';
             </p>
           </li>
         </ol>
-
-        <h2 id="how-a-lookout-works">How a fire lookout works</h2>
-        <p>
-          A staffed fire lookout existed to see smoke early, while a fire was still small. From a glass cab on a peak, the lookout scanned the country on a set round and called a new smoke in by radio. Dispatch then had a chance to send people while the fire was a column, not a hillside.
-        </p>
-        <p>
-          To say where the smoke was, lookouts used a fire finder: a circular map with a sighting instrument in the middle, often an Osborne Fire Finder. Line the sights up on the smoke, read the compass bearing, estimate the distance, and report both, along with what the smoke looked like.
-        </p>
-        <p>
-          The cab was glass on every side because the job was the view. Many towers stood on peaks that drew lightning. A detail that still gets told is the insulated stool: glass feet under the chair, meant to keep a strike from grounding through the person sitting there. A season might run from snowmelt toward autumn, with scheduled radio check-ins and a life that was mostly weather, wood, and watching.
-        </p>
-        <p>
-          That is the heritage of the building, not a claim about gear still in the room. Crystal Peak Lookout does not say this cab still has a fire finder, a radio, or an insulated stool. Those belong to the working era.
-        </p>
+        </div>
+        <aside class="history-aside sidebar" id="how-a-historic-fire-lookout-works">
+          <h2>How a Historic Fire Lookout Works</h2>
+          <p>
+            A staffed fire lookout existed to see smoke early, while a fire was still small. From a glass cab on a peak, the lookout scanned the country on a set round and called a new smoke in by radio. Dispatch then had a chance to send people while the fire was a column, not a hillside.
+          </p>
+          <p>
+            To say where the smoke was, lookouts used a fire finder: a circular map with a sighting instrument in the middle, often an Osborne Fire Finder. Line the sights up on the smoke, read the compass bearing, estimate the distance, and report both, along with what the smoke looked like.
+          </p>
+          <p>
+            The cab was glass on every side because the job was the view. Many towers stood on peaks that drew lightning. A detail that still gets told is the insulated stool: glass feet under the chair, meant to keep a strike from grounding through the person sitting there. A season might run from snowmelt toward autumn, with scheduled radio check-ins and a life that was mostly weather, wood, and watching.
+          </p>
+          <p>
+            That is the heritage of the building, not a claim about gear still in the room. Crystal Peak Lookout does not say this cab still has a fire finder, a radio, or an insulated stool. Those belong to the working era.
+          </p>
+        </aside>
       </div>
-
-      <aside class="aside-stack">
-        <div class="sidebar">
-          <h2>Where is Stranger Mountain?</h2>
-          <p>
-            Stevens County, Washington, southwest of Chewelah. The original summit is still a fire-lookout site. Don’t confuse that register listing with this Idaho cab. They are not the same building on the same peak anymore.
-          </p>
+        <div class="history-photos">
+          <Photo photo={tower} sizes="(min-width: 800px) 36rem, 100vw" caption="The 1959 cab on its later steel tower, in winter." />
+          <Photo photo={stairs} sizes="(min-width: 800px) 36rem, 100vw" caption="Stairs down through the tower. Smaller original, shown in the column." />
         </div>
-        <div class="sidebar">
-          <h2>Where the steel legs came from</h2>
-          <p>
-            The tower under the cab is not the 1959 DNR tower. The legs and X-braces were bought at auction from the old guard tower at the Geiger Field brig, near Spokane. The lookout’s original guest guidebook (2023) notes that the Spokane waste-to-energy plant now sits on that site. The cab is Washington. The legs are a Spokane jail tower. The ridge is Idaho.
-          </p>
-        </div>
-        <Photo photo={tower} sizes="(min-width: 980px) 28vw, 100vw" caption="The 1959 cab on its later steel tower, in winter." />
-        <Photo photo={stairs} sizes="(min-width: 980px) 28vw, 100vw" caption="Stairs down through the tower. Smaller original, shown in the column." />
-      </aside>
     </div>
   </article>
   <CtaBand heading="Sleep in the cab this history is about." text="The same 1959 room, now a stay for two. Book direct when the calendar is connected." />
