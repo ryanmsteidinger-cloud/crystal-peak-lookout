@@ -894,8 +894,11 @@ html.hold-motion .hero-video { display: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 78%;
   display: block;
+}
+@media (min-width: 800px) {
+  .review-hero { min-height: 36rem; }
 }
 .review-hero-copy { position: relative; z-index: 1; }
 .review-hero .kicker { color: #f0d7bf; }
