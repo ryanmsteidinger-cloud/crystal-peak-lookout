@@ -123,27 +123,26 @@ Each one is marked on the page with the word **Placeholder**, except the hero fi
 9. Pet policy.
 10. Bed size (queen in an old listing, a full mattress in a supply note).
 11. Towels, linens, and what the kitchen is stocked with.
-12. Toilet model (composting bucket vs. dry-flush cartridge).
-13. Which cell carriers work at the cab.
-14. Acreage, after a survey or the title (about 12 vs. 13).
-15. Winter access: method, price, and whether any ride is offered.
-16. What happens if a guest cannot drive the 4WD driveway, including parking at the bottom.
-17. Spring access conditions.
-18. A real autumn photograph. Fall copy is up; the picture is a summer sunset standing in.
-19. Sauna capacity, operating limits, and confirmation of the torch and firestarter.
-20. Deck fire pit: older photo held back; recent reports say it was removed.
-21. Smoke and CO alarms: not claimed. Install them, then add one line to the safety answer.
-22. Add-ons: side-by-side ride, stargazing kit, firewood and ice bundle, winter ride. Each needs insurance, a waiver, and a price.
-23. Stargazing kit contents.
-24. People photos, pending model-release confirmation (`/gallery/#held`).
-25. Snowcat photos are an earlier season and are not transport.
-26. Photographer credit.
-27. Final logo. The mark in the header is a working stand-in.
-28. One neutral “today” sentence on the history page, with no person’s name, if you want a line about new stewardship.
-29. Social profile URLs (`sameAs` is omitted until they exist).
-30. Summer ventilation / opening windows.
-31. Journal essays marked **Planned**. They are not separate URLs yet.
-32. Missing pictures: the driveway, fall, spring, the stair as a guest sees it, the sauna in winter, and higher-resolution summer frames.
-33. Analytics, Google Business Profile, and Google Vacation Rentals. Those are accounts, not pages.
+12. Which cell carriers work at the cab.
+13. Acreage, after a survey or the title (about 12 vs. 13).
+14. Winter access: method, price, and whether any ride is offered.
+15. What happens if a guest cannot drive the 4WD driveway, including parking at the bottom.
+16. Spring access conditions.
+17. A real autumn photograph. Fall copy is up; the picture is a summer sunset standing in.
+18. Sauna capacity, operating limits, and confirmation of the torch and firestarter.
+19. Deck fire pit: older photo held back; recent reports say it was removed.
+20. Smoke and CO alarms: not claimed. Install them, then add one line to the safety answer.
+21. Add-ons: side-by-side ride, stargazing kit, firewood and ice bundle, winter ride. Each needs insurance, a waiver, and a price.
+22. Stargazing kit contents.
+23. People photos, pending model-release confirmation (`/gallery/#held`).
+24. Snowcat photos are an earlier season and are not transport.
+25. Photographer credit.
+26. Final logo. The mark in the header is a working stand-in.
+27. One neutral “today” sentence on the history page, with no person’s name, if you want a line about new stewardship.
+28. Social profile URLs (`sameAs` is omitted until they exist).
+29. Summer ventilation / opening windows.
+30. Journal essays marked **Planned**. They are not separate URLs yet.
+31. Missing pictures: the driveway, fall, spring, the stair as a guest sees it, the sauna in winter, and higher-resolution summer frames.
+32. Analytics, Google Business Profile, and Google Vacation Rentals. Those are accounts, not pages.
 
 `docs/source-briefs/` has the content brief, the booking comparison, the asset manifest, and the alt text the pages were written from.

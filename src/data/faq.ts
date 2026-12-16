@@ -26,7 +26,7 @@ export const faq: FaqItem[] = [
     id: 'bathroom',
     question: 'Is there a bathroom?',
     answer:
-      'There is a private log outhouse about 50 feet down the path from the tower. It is a sit-down dry or composting toilet. Sawdust or liners are provided, and a clean setup is ready for your arrival. There is no indoor plumbing. In summer a cold outdoor bucket shower sits by the sauna.',
+      'There is a private log outhouse about 50 feet down the path from the tower. It is a sit-down dry-flush toilet. Each flush seals waste into a bag cartridge, so there is no water, no sawdust and no smell. There is no indoor plumbing. In summer a cold outdoor bucket shower sits by the sauna.',
   },
   {
     id: 'water',
