@@ -17,7 +17,10 @@ interface Props {
   /** History-only full-bleed backdrop. Other pages leave this unset. */
   backdrop?: ImageMetadata;
   backdropAlt?: string;
+  /** CSS object-position for a backdrop. History leaves this unset. */
+  backdropPosition?: string;
   credit?: string;
+  class?: string;
 }
 const {
   kicker,
@@ -29,12 +32,17 @@ const {
   compact = false,
   backdrop,
   backdropAlt = '',
+  backdropPosition,
   credit,
+  class: className,
 } = Astro.props;
 const historic = Boolean(backdrop);
 ---
 
-<header class:list={['page-hero', { 'is-compact': compact, 'is-historic': historic }]}>
+<header
+  class:list={['page-hero', className, { 'is-compact': compact, 'is-historic': historic }]}
+  style={backdropPosition ? `--hero-pos: ${backdropPosition}` : undefined}
+>
   {backdrop && (
     <div class="page-hero-backdrop">
       <Picture

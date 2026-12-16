@@ -1,0 +1,285 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photo, widthsFor } from '../data/photos';
+import { breadcrumbLd } from '../lib/seo';
+import thumbCharles from '../assets/press/yt-puzMyJvcGDU.jpg';
+import thumbAmbition from '../assets/press/yt-iZfv1GV36f8.jpg';
+import thumbVan from '../assets/press/yt-zUFGtaK10zw.jpg';
+import thumbHgtv from '../assets/press/yt-G17wgaMDQVI.jpg';
+import thumbLabs from '../assets/press/yt-jEpAVhuVlnc.jpg';
+
+const title = 'What People Are Saying | Crystal Peak Lookout';
+const description =
+  'Videos, press, and blog stays about Crystal Peak Lookout near Fernwood, Idaho, from guests, filmmakers, and writers since 2018.';
+
+const hero = photo('crystal-peak-fire-lookout-glowing-at-night');
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'What People Are Saying', path: '/what-people-are-saying/' },
+];
+const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+
+const months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+function longDate(iso: string): string {
+  const [year, month, day] = iso.split('-');
+  const name = months[Number(month) - 1];
+  if (!name || !day) return iso;
+  return `${name} ${Number(day)}, ${year}`;
+}
+
+function viewCount(count: number): string {
+  return `${count.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')} views`;
+}
+
+const videos = [
+  {
+    id: 'puzMyJvcGDU',
+    title: 'OVERNIGHT in a cozy fire lookout tower',
+    creator: 'Charles Liu',
+    date: '2024-11-30',
+    views: 970020,
+    description:
+      'A snowy winter overnight in the cab: hauling gear up, firing the wood stove, cooking dinner and waking up above the trees.',
+    thumb: thumbCharles,
+  },
+  {
+    id: 'iZfv1GV36f8',
+    title: 'How a $1 Fire Tower Became the Ultimate Off-Grid Airbnb',
+    creator: 'Ambition Strikes',
+    date: '2026-06-07',
+    views: 655010,
+    description:
+      "North Idaho neighbors spend a night up top and dig into the lookout's story, from the $1 sale to the drive, the water and the outhouse.",
+    thumb: thumbAmbition,
+  },
+  {
+    id: 'zUFGtaK10zw',
+    title: 'We Left Our Van for a Remote Fire Lookout Tower',
+    creator: 'LetsTurnItUpWorld',
+    date: '2025-06-03',
+    views: 365950,
+    description:
+      'Van-lifers trade the road for two rainy nights in the tower: a side-by-side ride up the last quarter mile, stove fires and a long, hot sauna.',
+    thumb: thumbVan,
+  },
+  {
+    id: 'G17wgaMDQVI',
+    title: 'Stay in This Romantic Firetower With a Breathtaking View | Offbeat Overnights',
+    creator: 'HGTV Home',
+    date: '2022-07-12',
+    views: 7272,
+    description:
+      "HGTV's Offbeat Overnights series visits for axe throwing, 360-degree views and the wood-fired sauna.",
+    thumb: thumbHgtv,
+  },
+  {
+    id: 'jEpAVhuVlnc',
+    title: '1950s Fire Lookout Converted to Off-Grid Airbnb | A Cinematic Experience',
+    creator: 'Adventure Labs',
+    date: '2020-07-03',
+    views: 7876,
+    description:
+      "A quiet, cinematic film of a summer stay; the creators call it 'one of the most special places we've ever been.'",
+    thumb: thumbLabs,
+  },
+];
+
+const press = [
+  {
+    outlet: 'The Hustle',
+    date: 'October 2024',
+    text: 'The main lookout is tiny (14’x14’), but it sits on a 25-foot-tall perch and boasts 360-degree views of forestland.',
+    quote: true,
+    url: 'https://thehustle.co/meet-the-woman-who-builds-the-worlds-most-unique-airbnbs',
+  },
+  {
+    outlet: 'Idaho Statesman',
+    date: 'August 2021',
+    text: "Airbnb picked the lookout for its 2021 list of 16 'roadside curiosities' across America.",
+    quote: false,
+    url: 'https://www.idahostatesman.com/news/business/article253313358.html',
+  },
+  {
+    outlet: 'KTVB',
+    date: 'September 2018',
+    text: 'Ever wanted to sleep among the trees in North Idaho? Well, now is your chance.',
+    quote: true,
+    url: 'https://www.ktvb.com/article/news/fire-lookout-in-north-idaho-transformed-into-airbnb/277-591946776',
+  },
+  {
+    outlet: 'Business Insider',
+    date: '2022',
+    text: "Features the lookout among a builder's best-known Airbnbs, citing its sauna, wood stove and 13 forested acres.",
+    quote: false,
+    url: 'https://www.businessinsider.com/unique-tiny-homes-airbnb-built-by-former-potato-factory-worker-2022-6',
+  },
+];
+
+const stays = [
+  {
+    name: 'The Mandagies',
+    date: 'February 2019',
+    text: "A PNW travel couple's winter weekend: the snowy climb, the outhouse and an evening in the sauna.",
+    url: 'https://www.themandagies.com/crystal-peak-lookout-fernwood-idaho/',
+    action: 'Read the story',
+  },
+  {
+    name: 'Tiny House Blog',
+    date: 'October 2018',
+    text: 'A first-season October stay: a storm, a wood stove all night, then blueberry pancakes in the cast iron.',
+    url: 'https://tinyhouseblog.com/lookout-tower/crystal-peak-lookout-getaway/',
+    action: 'Read the story',
+  },
+  {
+    name: 'Chasing Sage',
+    date: 'October 2018',
+    text: 'An early-season family write-up of an off-grid stay up top.',
+    url: 'https://shedsistence.com/2018/10/19/off-grid-in-idaho-crystal-peak-lookout/',
+    action: 'Read the story',
+  },
+  {
+    name: 'Thrillist Explorers',
+    date: '2023',
+    text: "Thrillist's Explorers series takes a quick spin through the tower.",
+    url: 'https://www.facebook.com/Thrillist/videos/1950s-fire-watch-tower-airbnb-crystal-peak-lookout-thrillist-explorers/214313346808498/',
+    action: 'Watch the video',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
+>
+  <PageHero
+    class="is-short"
+    kicker="Films, stories, and stays"
+    title="What People Are Saying"
+    lede="Guests, filmmakers and writers have been telling the lookout’s story since 2018. Here’s some of what they’ve shared."
+    crumbs={crumbs}
+    compact
+    backdrop={hero.src}
+    backdropAlt={hero.alt}
+    backdropPosition="center 58%"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Videos</p>
+      <h2>Five films from people who stayed or visited.</h2>
+      <div class="saying-videos">
+        {videos.map((video) => (
+          <article class="mention-card">
+            <div class="mention-media">
+              <button
+                type="button"
+                class="mention-playbtn"
+                data-yt={video.id}
+                data-title={video.title}
+                aria-label={`Play ${video.title}`}
+              >
+                <Picture
+                  src={video.thumb}
+                  formats={['webp']}
+                  fallbackFormat="jpeg"
+                  widths={widthsFor(video.thumb)}
+                  sizes="(min-width: 800px) 36rem, 100vw"
+                  alt=""
+                />
+                <span class="mention-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="mention-body">
+              <h3>{video.title}</h3>
+              <p class="mention-meta">
+                <span>{video.creator}</span>
+                <span>{longDate(video.date)}</span>
+                <span>{viewCount(video.views)}</span>
+              </p>
+              <p>{video.description}</p>
+              <noscript>
+                <p>
+                  <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">Watch on YouTube</a>
+                </p>
+              </noscript>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="saying-note">View counts as of December 2026.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">In the press</p>
+      <h2>Stories from newspapers and magazines.</h2>
+      <div class="saying-press">
+        {press.map((item) => (
+          <article class="press-card">
+            <p class="press-outlet">{item.outlet}</p>
+            <p class="press-date">{item.date}</p>
+            {item.quote ? <blockquote>{item.text}</blockquote> : <p class="press-summary">{item.text}</p>}
+            <a href={item.url} target="_blank" rel="noopener">Read the story</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Stays on the blogs</p>
+      <h2>Weekends written up by the people who took them.</h2>
+      <div class="saying-blogs">
+        {stays.map((stay) => (
+          <article class="blog-card">
+            <h3>{stay.name}</h3>
+            <p class="press-date">{stay.date}</p>
+            <p>{stay.text}</p>
+            <a href={stay.url} target="_blank" rel="noopener">{stay.action}</a>
+          </article>
+        ))}
+      </div>
+      <p class="saying-frame">
+        Some of these stays happened under previous ownership; amenities, pricing and details may have changed.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script is:inline>
+  document.querySelectorAll('.mention-playbtn').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-yt') || '';
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      const frame = document.createElement('iframe');
+      frame.className = 'mention-frame';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1';
+      frame.title = button.getAttribute('data-title') || 'Video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      button.replaceWith(frame);
+    });
+  });
+</script>

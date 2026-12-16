@@ -42,4 +42,5 @@ export const nav = [
   { href: '/getting-here/', label: 'Getting here' },
   { href: '/faq/', label: 'FAQ' },
   { href: '/reviews/', label: 'Reviews' },
+  { href: '/what-people-are-saying/', label: 'In the News' },
 ] as const;
