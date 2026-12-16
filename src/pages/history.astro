@@ -12,6 +12,7 @@ import guidebookTower from '../assets/history/crystal-peak-guidebook-tower-platf
 import twin1984 from '../assets/history/stranger-mountain-twin-lookouts-1984.jpg';
 import twinUndated from '../assets/history/stranger-mountain-two-lookout-towers.jpg';
 import platformBuild from '../assets/history/crystal-peak-platform-under-construction.jpg';
+import lodge2017 from '../assets/history/crystal-peak-lookout-2017-hunting-lodge-interior.jpg';
 
 const title = 'Fire Lookout History: Stranger Mountain to Idaho';
 const description =
@@ -45,6 +46,11 @@ const scanMove = historyScan(
   'crystal-peak-platform-under-construction',
   platformBuild,
   'A man framing the new deck platform for the lookout cab in the Idaho forest.',
+);
+const scan2017 = historyScan(
+  'crystal-peak-lookout-2017-hunting-lodge-interior',
+  lodge2017,
+  "The lookout's interior before the 2017 restoration, with a wood stove, a daybed, and windows on every side.",
 );
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -132,6 +138,12 @@ const published = '2026-12-07';
             <p>
               Through the 1990s and 2000s a family used it as a hunting lodge for years. It then sat vacant, vandalized, and on the market for years.
             </p>
+            <Photo
+              photo={scan2017}
+              class="history-scan scan-700"
+              sizes="(max-width: 740px) 92vw, 700px"
+              caption="Inside the lookout in 2017, at the end of its hunting-lodge years. Photo: St Maries Realty listing."
+            />
           </li>
           <li>
             <h3>2017 to 2018: a full restoration</h3>
@@ -157,6 +169,19 @@ const published = '2026-12-07';
           </p>
           <p>
             The cab was glass on every side because the job was the view. Many towers stood on peaks that drew lightning. A detail that still gets told is the insulated stool: glass feet under the chair, meant to keep a strike from grounding through the person sitting there. A season might run from snowmelt toward autumn, with scheduled radio check-ins and a life that was mostly weather, wood, and watching.
+          </p>
+          <h3>Life on the lookout</h3>
+          <p>
+            A lookout lived where they worked. For a summer season, often from late June into September, home was the cab itself: one room with a bed, a small stove, a table, and the fire finder in the middle. Many lookouts were alone for weeks at a time, with the radio as their only daily contact.
+          </p>
+          <p>
+            Supplies came up by truck where a road reached, and by pack string or on foot where it didn’t. Water was hauled in or caught from rain and snowmelt, firewood was cut and stacked by hand, and groceries had to last until the next delivery. When lightning rolled through, the job was to stay put, watch for strikes, and report every new smoke, often from that glass-footed stool.
+          </p>
+          <p>
+            The people who did the work came from everywhere: college students, retirees, couples, families with kids, and plenty of women. Hallie Daggett became one of the first women lookouts in 1913, in California. Writers took the job too; Jack Kerouac spent the summer of 1956 on Desolation Peak in Washington’s North Cascades. Stranger Lookout had its own roster: Rosalie Egland in the late 1950s, Dave Burt in 1960, and Janice Murphy in 1974.
+          </p>
+          <p>
+            By the 1970s and ’80s, airplane patrols took over much of the watching, and many towers were torn down or sold off. That is how a cab like this one could be bought for a dollar.
           </p>
         </aside>
       </div>

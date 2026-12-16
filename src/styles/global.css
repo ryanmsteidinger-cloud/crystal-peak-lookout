@@ -612,6 +612,11 @@ html.hold-motion .hero-video { display: none; }
   margin-top: 2.25rem;
 }
 .history-aside h2 { font-size: clamp(1.45rem, 2vw, 1.85rem); }
+.history-aside h3 {
+  margin: 1.35rem 0 0.65rem;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
 @media (min-width: 800px) {
   .history-photos { grid-template-columns: 1fr 1fr; }
 }
