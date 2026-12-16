@@ -7,6 +7,7 @@ import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photo } from '../data/photos';
 import { articleLd, breadcrumbLd } from '../lib/seo';
+import guidebookTower from '../assets/history/crystal-peak-guidebook-tower-platform.jpg';
 
 const title = 'Fire Lookout History: Stranger Mountain to Idaho';
 const description =
@@ -15,6 +16,14 @@ const description =
 const hero = photo('crystal-peak-fire-lookout-tower-snow-laden-trees-portrait');
 const tower = photo('crystal-peak-fire-lookout-tower-snowy-forest-winter');
 const stairs = photo('crystal-peak-fire-tower-stairs-climb');
+const guidebookPhoto = {
+  id: 'crystal-peak-guidebook-tower-platform',
+  src: guidebookTower,
+  alt: "Vintage photo of the fire lookout tower's open platform and braced legs among the trees, with a person standing on the platform.",
+  category: 'History',
+  usage: 'public' as const,
+  limited: Math.max(guidebookTower.width, guidebookTower.height) <= 1280,
+};
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'History', path: '/history/' },
@@ -83,6 +92,11 @@ const published = '2026-12-07';
             <p>
               Kresek moved the cab, without its tower, to land on Crystal Ridge in Idaho and built it a new home on 20-foot iron legs and X-braces bought at auction from the old guard tower at the Geiger Field brig near Spokane. The Idaho parcel was bought in trade for a load of logs, and the cab was hauled on and behind a Chevy Blazer. He modified the cab with an interior stairway and added a log outhouse and a woodshed.
             </p>
+            <Photo
+              photo={guidebookPhoto}
+              sizes="(min-width: 980px) 46rem, 100vw"
+              caption="An early photo of the tower on Crystal Ridge, from the lookout’s original guidebook."
+            />
           </li>
           <li>
             <h3>1990s to 2000s: a hunting lodge, then quiet years</h3>
