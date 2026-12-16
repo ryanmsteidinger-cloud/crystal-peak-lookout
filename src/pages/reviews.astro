@@ -1,9 +1,11 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { withBase } from '../lib/paths';
 import { breadcrumbLd } from '../lib/seo';
 import reviewsFile from '../data/reviews.json';
+import heroInterior from '../assets/reviews/crystal-peak-lookout-reviews-hero-stove-windows.jpg';
 
 const title = 'Guest reviews | Crystal Peak Lookout';
 const description =
@@ -48,7 +50,18 @@ const reviews = reviewsFile
   jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
 >
   <section class="review-hero">
-    <div class="wrap">
+    <div class="review-hero-media" aria-hidden="true">
+      <Picture
+        src={heroInterior}
+        formats={['webp']}
+        fallbackFormat="jpeg"
+        widths={[640, 960, 1280]}
+        sizes="100vw"
+        alt=""
+        class="review-hero-photo"
+      />
+    </div>
+    <div class="wrap review-hero-copy">
       <nav aria-label="Breadcrumb">
         <ol class="crumbs">
           <li><a href={withBase('/')}>Home</a></li>
