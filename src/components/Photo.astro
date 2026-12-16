@@ -22,6 +22,7 @@ const {
 
 const widths = widthsFor(photo.src);
 const shownCaption = caption ?? photo.note;
+const richCaption = Astro.slots.has('default');
 ---
 
 {bare ? (
@@ -52,6 +53,10 @@ const shownCaption = caption ?? photo.note;
       decoding="async"
       fetchpriority={priority ? 'high' : 'auto'}
     />
-    {shownCaption && <figcaption class="caption">{shownCaption}</figcaption>}
+    {richCaption ? (
+      <figcaption class="caption"><slot /></figcaption>
+    ) : (
+      shownCaption && <figcaption class="caption">{shownCaption}</figcaption>
+    )}
   </figure>
 )}

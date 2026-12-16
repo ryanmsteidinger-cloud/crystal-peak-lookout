@@ -5,25 +5,47 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { photo } from '../data/photos';
+import { photo, type Photo as PhotoType } from '../data/photos';
 import { articleLd, breadcrumbLd } from '../lib/seo';
+import type { ImageMetadata } from 'astro';
 import guidebookTower from '../assets/history/crystal-peak-guidebook-tower-platform.jpg';
+import twin1984 from '../assets/history/stranger-mountain-twin-lookouts-1984.jpg';
+import twinUndated from '../assets/history/stranger-mountain-two-lookout-towers.jpg';
+import platformBuild from '../assets/history/crystal-peak-platform-under-construction.jpg';
 
 const title = 'Fire Lookout History: Stranger Mountain to Idaho';
 const description =
   'The story of a 1959 Washington DNR fire lookout, sold for $1 in 1983 and moved to Idaho. Timeline and photos.';
 
-const hero = photo('crystal-peak-fire-lookout-tower-snow-laden-trees-portrait');
 const tower = photo('crystal-peak-fire-lookout-tower-snowy-forest-winter');
 const stairs = photo('crystal-peak-fire-tower-stairs-climb');
-const guidebookPhoto = {
-  id: 'crystal-peak-guidebook-tower-platform',
-  src: guidebookTower,
-  alt: "Vintage photo of the fire lookout tower's open platform and braced legs among the trees, with a person standing on the platform.",
-  category: 'History',
-  usage: 'public' as const,
-  limited: Math.max(guidebookTower.width, guidebookTower.height) <= 1280,
-};
+
+function historyScan(id: string, src: ImageMetadata, alt: string): PhotoType {
+  return {
+    id,
+    src,
+    alt,
+    category: 'History',
+    usage: 'public',
+    limited: true,
+  };
+}
+
+const scan1959 = historyScan(
+  'stranger-mountain-two-lookout-towers',
+  twinUndated,
+  'Faded photo of two lookout towers on Stranger Mountain.',
+);
+const scan1983 = historyScan(
+  'stranger-mountain-twin-lookouts-1984',
+  twin1984,
+  'Two fire lookout cabs on towers side by side on Stranger Mountain in 1984.',
+);
+const scanMove = historyScan(
+  'crystal-peak-platform-under-construction',
+  platformBuild,
+  'A man framing the new deck platform for the lookout cab in the Idaho forest.',
+);
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'History', path: '/history/' },
@@ -60,8 +82,10 @@ const published = '2026-12-07';
     title="The History of Crystal Peak Lookout: from Stranger Mountain, Washington to an Idaho ridge."
     lede="This isn’t a replica. The cab you sleep in is a real Washington Department of Natural Resources fire lookout, built in 1959 on Stranger Mountain near Chewelah, Washington, and moved to Idaho 24 years later for a dollar."
     crumbs={crumbs}
-    photo={hero}
     compact
+    backdrop={guidebookTower}
+    backdropAlt="Vintage photo of the fire lookout tower's open platform and braced legs among the trees, with a person standing on the platform."
+    credit="Header photo: the lookout tower in Idaho, from the original guidebook."
   />
 
   <article class="section">
@@ -82,23 +106,27 @@ const published = '2026-12-07';
             <p>
               The Washington DNR’s own carpentry crew built a standard 40-foot lookout tower with 14-by-14-foot living quarters, for roughly $8,000, to replace the 1934 tower. In two years the crew completed nine lookouts at an average of $8,000 each. That 1959 cab is the room you sleep in.
             </p>
+            <Photo photo={scan1959} class="history-scan scan-602" sizes="(max-width: 640px) 92vw, 602px">
+              The two lookouts on Stranger Mountain, Washington. Photo via <a href="https://willhiteweb.com/fire_lookouts/stranger_mountain_lookout/stensgar_227.htm" target="_blank" rel="noopener">Willhite Web</a> (willhiteweb.com).
+            </Photo>
           </li>
           <li>
             <h3>1983: sold for $1</h3>
             <p>
               A new 42-foot timber tower with a standard DNR cab was built on the mountain. The 1959 cab was blocking the new tower’s view, so the state sold it to Dave Kresek, son of Washington lookout historian Ray Kresek, for $1, on condition that it be removed within 30 days.
             </p>
+            <Photo photo={scan1983} class="history-scan scan-404" sizes="(max-width: 480px) 92vw, 404px">
+              Stranger Mountain, Washington, in 1984: the 1959 cab and the new 1983 lookout side by side. Photo via <a href="https://willhiteweb.com/fire_lookouts/stranger_mountain_lookout/stensgar_227.htm" target="_blank" rel="noopener">Willhite Web</a> (willhiteweb.com).
+            </Photo>
           </li>
           <li>
             <h3>1983 to 1984: the move to Idaho</h3>
             <p>
               Kresek moved the cab, without its tower, to land on Crystal Ridge in Idaho and built it a new home on 20-foot iron legs and X-braces bought at auction from the old guard tower at the Geiger Field brig near Spokane. The Idaho parcel was bought in trade for a load of logs, and the cab was hauled on and behind a Chevy Blazer. He modified the cab with an interior stairway and added a log outhouse and a woodshed.
             </p>
-            <Photo
-              photo={guidebookPhoto}
-              sizes="(min-width: 980px) 46rem, 100vw"
-              caption="An early photo of the tower on Crystal Ridge, from the lookout’s original guidebook."
-            />
+            <Photo photo={scanMove} class="history-scan scan-700" sizes="(max-width: 740px) 92vw, 700px">
+              Building the platform for the cab at its new home on Crystal Peak. Photo: <a href="https://faircompanies.com" target="_blank" rel="noopener">faircompanies</a>, via <a href="https://willhiteweb.com/fire_lookouts/stranger_mountain_lookout/stensgar_227.htm" target="_blank" rel="noopener">Willhite Web</a> (willhiteweb.com).
+            </Photo>
           </li>
           <li>
             <h3>1990s to 2000s: a hunting lodge, then quiet years</h3>
