@@ -14,6 +14,7 @@ const crumbs = [
   { name: 'Reviews', path: '/reviews/' },
 ];
 const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
+const pageSize = 20;
 
 const months = [
   'January',
@@ -46,8 +47,8 @@ const reviews = reviewsFile
   description={description}
   jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
 >
-  <section class="section" style="background:var(--forest); color:var(--cream)">
-    <div class="wrap wrap-narrow">
+  <section class="review-hero">
+    <div class="wrap">
       <nav aria-label="Breadcrumb">
         <ol class="crumbs">
           <li><a href={withBase('/')}>Home</a></li>
@@ -61,11 +62,27 @@ const reviews = reviewsFile
       </p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap wrap-narrow">
-      <ol class="review-list">
-        {reviews.map((review) => (
-          <li>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ul class="review-stats">
+        <li class="review-stat">
+          <strong>2018–2026</strong>
+          <span>Years of guest stays</span>
+        </li>
+        <li class="review-stat">
+          <strong>Four seasons</strong>
+          <span>Guests have stayed in winter, spring, summer, and fall</span>
+        </li>
+        <li class="review-stat">
+          <strong>1959</strong>
+          <span>The year the lookout was built</span>
+        </li>
+      </ul>
+
+      <ol class="review-list" id="review-list">
+        {reviews.map((review, index) => (
+          <li class:list={[{ 'is-folded': index >= pageSize }]}>
             <article class="review">
               <p class="review-meta">
                 <span class="review-name">{review.reviewer}</span>
@@ -76,7 +93,44 @@ const reviews = reviewsFile
           </li>
         ))}
       </ol>
+
+      <div class="review-actions">
+        <p id="review-status" class="review-status" aria-live="polite">Showing the newest reviews</p>
+        <button type="button" class="btn review-more" id="show-more-reviews">Show more reviews</button>
+      </div>
     </div>
   </section>
+
+  <noscript>
+    <style>
+      .review-list > li { display: block !important; }
+      .review-actions { display: none !important; }
+    </style>
+  </noscript>
+
+  <script is:inline>
+    (function () {
+      var list = document.getElementById('review-list');
+      var button = document.getElementById('show-more-reviews');
+      var status = document.getElementById('review-status');
+      if (!list || !button || !status) return;
+      var batch = 20;
+      var shown = list.querySelectorAll('li:not(.is-folded)').length;
+      if (!list.querySelector('li.is-folded')) button.hidden = true;
+      button.addEventListener('click', function () {
+        var pending = list.querySelectorAll('li.is-folded');
+        var step = Math.min(batch, pending.length);
+        var i;
+        for (i = 0; i < step; i++) pending[i].classList.remove('is-folded');
+        shown += step;
+        if (list.querySelector('li.is-folded')) {
+          status.textContent = 'Showing ' + shown + ' guest reviews';
+        } else {
+          status.textContent = 'All of the guest reviews are now shown';
+          button.hidden = true;
+        }
+      });
+    })();
+  </script>
   <CtaBand />
 </Base>
