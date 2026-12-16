@@ -38,7 +38,7 @@ export const faq: FaqItem[] = [
     id: 'power',
     question: 'Is there electricity or Wi-Fi?',
     answer:
-      'There is no Wi-Fi and there are no outlets. A small solar system powers the lights and phone charging when the weather cooperates, so bring a battery pack. Cell service at the lookout varies by carrier, and you will lose signal on the drive in.',
+      'There is no Wi-Fi and there are no outlets. A small solar system powers the lights and phone charging when the weather cooperates, so bring a battery pack. Cell service varies by provider and is usually limited to about one bar, and you will lose signal on the drive in.',
   },
   {
     id: 'heat',
@@ -66,9 +66,9 @@ export const faq: FaqItem[] = [
   },
   {
     id: 'pets',
-    question: 'Are pets allowed?',
+    question: 'Can I bring my dog or cat?',
     answer:
-      'The pet policy is not set yet. Dogs were allowed on the previous listing, limited to one, and most dogs need help on the second flight of stairs. This answer will be updated before booking opens. Do not assume a dog can come until that policy is published.',
+      "Yes. Pets are welcome at the lookout, up to two dogs or cats per stay. A separate pet fee is added to your booking, and we provide one dog bed. Please keep pets leashed or under voice control around the property, pick up after them, and don't leave them alone in the tower. The lookout sits about 25 feet up two flights of steep stairs, so many dogs need a hand on the climb, especially on the second flight. Please let us know about your pets when you book.",
   },
   {
     id: 'times',
@@ -109,7 +109,7 @@ export const faq: FaqItem[] = [
 ];
 
 /** Questions repeated on The Lookout, with FAQPage schema for that page only. */
-export const lookoutFaqIds = ['4wd', 'bathroom', 'water', 'power', 'winter', 'historic'] as const;
+export const lookoutFaqIds = ['4wd', 'bathroom', 'pets', 'water', 'power', 'winter', 'historic'] as const;
 
 export function faqByIds(ids: readonly string[]): FaqItem[] {
   return ids.map((id) => {
