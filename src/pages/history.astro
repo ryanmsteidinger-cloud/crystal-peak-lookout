@@ -1,19 +1,17 @@
 ---
-import { withBase, absUrl } from '../lib/paths';
+import { absUrl } from '../lib/paths';
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import Placeholder from '../components/Placeholder.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Related from '../components/Related.astro';
 import { photo } from '../data/photos';
-import { journalIdeas } from '../data/journal';
 import { articleLd, breadcrumbLd } from '../lib/seo';
 
 const title = 'Fire Lookout History: Stranger Mountain to Idaho';
 const description =
-  'The story of a 1959 Washington DNR fire lookout, sold for $1 in 1983 and moved to Idaho. Timeline, sources and photos.';
+  'The story of a 1959 Washington DNR fire lookout, sold for $1 in 1983 and moved to Idaho. Timeline and photos.';
 
 const hero = photo('crystal-peak-fire-lookout-tower-snow-laden-trees-portrait');
 const tower = photo('crystal-peak-fire-lookout-tower-snowy-forest-winter');
@@ -68,42 +66,36 @@ const published = '2026-12-07';
             <p>
               A first lookout went up on Stranger Mountain, also spelled Stensgar, in Stevens County in 1929. In 1934 Civilian Conservation Corps crews built a 50-foot tower with a 7-by-7-foot cab. Lookouts there watched for lightning fires and radioed Colville, Deer Park, and the surrounding counties.
             </p>
-            <p class="source">Sources: WillhiteWeb, Stranger/Stensgar Lookout Site. Washington Forest Lookouts, “Stranger Mountain” newspaper archive.</p>
           </li>
           <li>
             <h3>September 1959: this cab is built</h3>
             <p>
               The Washington DNR’s own carpentry crew built a standard 40-foot lookout tower with 14-by-14-foot living quarters, for roughly $8,000, to replace the 1934 tower. In two years the crew completed nine lookouts at an average of $8,000 each. That 1959 cab is the room you sleep in.
             </p>
-            <p class="source">Sources: Spokesman-Review, September 5, 1959, and the DNR 2nd Biennial Report, via Washington Forest Lookouts. WillhiteWeb.</p>
           </li>
           <li>
             <h3>1983: sold for $1</h3>
             <p>
               A new 42-foot timber tower with a standard DNR cab was built on the mountain. The 1959 cab was blocking the new tower’s view, so the state sold it to Dave Kresek, son of Washington lookout historian Ray Kresek, for $1, on condition that it be removed within 30 days.
             </p>
-            <p class="source">Sources: WillhiteWeb. The lookout’s original guest guidebook (2023).</p>
           </li>
           <li>
             <h3>1983 to 1984: the move to Idaho</h3>
             <p>
               Kresek moved the cab, without its tower, to land on Crystal Ridge in Idaho and built it a new home on 20-foot iron legs and X-braces bought at auction from the old guard tower at the Geiger Field brig near Spokane. The Idaho parcel was bought in trade for a load of logs, and the cab was hauled on and behind a Chevy Blazer. He modified the cab with an interior stairway and added a log outhouse and a woodshed.
             </p>
-            <p class="source">Sources: WillhiteWeb. The lookout’s original guest guidebook (2023). One 2017 listing said 1985. This page uses 1983 and flags the conflict below.</p>
           </li>
           <li>
             <h3>1990s to 2000s: a hunting lodge, then quiet years</h3>
             <p>
               Through the 1990s and 2000s a family used it as a hunting lodge for years. It then sat vacant, vandalized, and on the market for years.
             </p>
-            <p class="source">Sources: WillhiteWeb. The lookout’s original guest guidebook (2023).</p>
           </li>
           <li>
             <h3>2017 to 2018: a full restoration</h3>
             <p>
               After a new owner bought it in autumn 2017, an early October blizzard snowed the work in until the following June. The restoration reworked the floor plan, added the wood stove and a wraparound deck, and turned the old woodshed into the sauna. It opened to overnight guests in 2018.
             </p>
-            <p class="source">Source: the lookout’s original guest guidebook (2023). The previous owner is not named here.</p>
           </li>
           <li>
             <h3>Today</h3>
@@ -124,28 +116,8 @@ const published = '2026-12-07';
           The cab was glass on every side because the job was the view. Many towers stood on peaks that drew lightning. A detail that still gets told is the insulated stool: glass feet under the chair, meant to keep a strike from grounding through the person sitting there. A season might run from snowmelt toward autumn, with scheduled radio check-ins and a life that was mostly weather, wood, and watching.
         </p>
         <p>
-          That is the heritage of the building, not a claim about gear still in the room. Crystal Peak Lookout does not say this cab still has a fire finder, a radio, or an insulated stool. Those belong to the working era. The Forest Fire Lookout Association, at ffla.org, is the reference for this general account.
+          That is the heritage of the building, not a claim about gear still in the room. Crystal Peak Lookout does not say this cab still has a fire finder, a radio, or an insulated stool. Those belong to the working era.
         </p>
-
-        <h2>What the sources don’t agree on</h2>
-        <ul>
-          <li>Distance from Stranger Mountain to Chewelah: the guidebook says 13 miles southwest, and a 1953 news item says 22 road miles. This page says “southwest of Chewelah” and leaves the number off.</li>
-          <li>Year of the move: 1983 in WillhiteWeb and the guidebook, 1985 in a 2017 listing. The timeline uses 1983 and names the conflict.</li>
-          <li>Elevation of the Idaho site: published figures run from about 4,700 feet to 5,427 feet. No elevation is stated. Stranger Mountain’s summit is listed at 5,819 feet by WillhiteWeb, which is the Washington peak, not this ridge.</li>
-        </ul>
-        <p>
-          Crystal Peak itself is not on the National Historic Lookout Register. The Forest Fire Lookout Association lists the cab as a relocated lookout on private land. The Stranger Mountain site, the one this cab left, is on the National Historic Lookout Register (US 474 / WA 49) and on the Former Lookout Sites register. Its 1983 replacement cab was moved in 2008 to the Northeast Washington Fairgrounds in Colville for display.
-        </p>
-
-        <h2>Sources</h2>
-        <ol class="sources">
-          <li><a href="https://willhiteweb.com/fire_lookouts/stranger_mountain_lookout/stensgar_227.htm">WillhiteWeb: Stranger Mountain / Stensgar Lookout</a></li>
-          <li><a href="https://washingtonlookouts.weebly.com/stranger-mountain.html">Washington Forest Lookouts: Stranger Mountain newspaper archive</a></li>
-          <li><a href="http://nhlr.org/lookouts/us/wa/stranger-mountain-lookout/">National Historic Lookout Register: Stranger Mountain</a></li>
-          <li><a href="http://www.firetower.org/lookouts/us/wa/stranger-stensgar-mountain-lookout-site/">Former Lookout Sites: Stranger / Stensgar Mountain</a></li>
-          <li><a href="https://ffla.org">Forest Fire Lookout Association</a></li>
-        </ol>
-        <p class="source">Photographer credit for the pictures on this site is not yet assigned.</p>
       </div>
 
       <aside class="aside-stack">
@@ -163,37 +135,8 @@ const published = '2026-12-07';
         </div>
         <Photo photo={tower} sizes="(min-width: 980px) 28vw, 100vw" caption="The 1959 cab on its later steel tower, in winter." />
         <Photo photo={stairs} sizes="(min-width: 980px) 28vw, 100vw" caption="Stairs down through the tower. Smaller original, shown in the column." />
-        <div class="sidebar">
-          <h2>A place to keep writing</h2>
-          <p>
-            This page is the start of a longer record: the $1 cab, the Stranger Mountain lookouts, and what it is like to sleep in one. New guides will live in the <a href={withBase('/journal/')}>lookout journal</a>.
-          </p>
-        </div>
       </aside>
     </div>
-
-    <div class="wrap" style="margin-top:3rem">
-      <h2>From the journal</h2>
-      <p>Guides that already have a home on this site, and pieces still to write. Planned titles are not separate pages yet.</p>
-      <div class="love-grid">
-        {journalIdeas.slice(0, 8).map((idea) => (
-          <article class="love-card">
-            <h3>
-              {idea.href ? <a href={withBase(idea.href)}>{idea.title}</a> : idea.title}
-              {idea.status === 'planned' && <span class="planned">Planned</span>}
-            </h3>
-            <p>{idea.summary}</p>
-          </article>
-        ))}
-      </div>
-      <p style="margin-top:1rem"><a href={withBase('/journal/')}>The full journal list</a></p>
-    </div>
   </article>
-  <Related
-    links={[
-      { href: '/the-lookout/', title: 'The lookout today', text: 'The cab, the sauna, and the off-grid details.' },
-      { href: '/journal/', title: 'Lookout journal', text: 'Guides in progress, and the ones already published.' },
-    ]}
-  />
   <CtaBand heading="Sleep in the cab this history is about." text="The same 1959 room, now a stay for two. Book direct when the calendar is connected." />
 </Base>
