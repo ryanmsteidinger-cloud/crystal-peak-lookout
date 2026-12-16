@@ -883,18 +883,13 @@ html.hold-motion .hero-video { display: none; }
     radial-gradient(ellipse at 100% 80%, rgba(154, 52, 31, 0.2), transparent 42%),
     var(--forest);
   color: var(--cream);
-  padding: clamp(4.5rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6.5rem);
+  padding: clamp(4.75rem, 11vw, 8.5rem) 0 clamp(4.25rem, 8vw, 6rem);
 }
 .review-hero .kicker { color: #f0d7bf; }
 .review-hero .kicker::before { background: var(--gold); }
 .review-hero h1 {
-  font-size: clamp(3.2rem, 7vw, 5.4rem);
-  margin: 0.2rem 0 0.8rem;
-}
-.review-hero .lede {
-  max-width: 38rem;
-  color: rgba(243, 236, 223, 0.92);
-  font-size: 1.2rem;
+  font-size: clamp(3.4rem, 7.4vw, 5.6rem);
+  margin: 0.25rem 0 0;
 }
 .review-stats {
   list-style: none;
@@ -920,6 +915,16 @@ html.hold-motion .hero-video { display: none; }
   line-height: 1;
   color: var(--forest);
   margin-bottom: 0.55rem;
+}
+.review-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28em;
+}
+.review-star {
+  color: var(--gold);
+  font-size: 0.42em;
+  line-height: 1;
 }
 .review-stat span {
   display: block;

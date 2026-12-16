@@ -96,7 +96,7 @@ Click tracking is a no-op until you add Plausible (or similar). Book links use `
 These are easy to add by accident. Leave them out until they are true, and some of them never belong on the site.
 
 - A street address, GPS pin of the driveway, gate instructions, lock or padlock codes, caretaker names or phone numbers
-- Review counts, star ratings, Superhost, Guest Favorite, `aggregateRating`, or Review JSON-LD. `/reviews/` quotes guest words verbatim and does not add those.
+- Review counts, Superhost, Guest Favorite, `aggregateRating`, or Review JSON-LD. `/reviews/` may show the single Airbnb average rating and quotes guest words verbatim. It does not add a review count, Superhost, Guest Favorite, `aggregateRating`, or Review JSON-LD.
 - The previous host’s name, other properties, or “as seen in” press
 - A nightly rate, until it is set in OwnerRez
 - Smoke or carbon monoxide alarms (install them first, then add one sentence)
