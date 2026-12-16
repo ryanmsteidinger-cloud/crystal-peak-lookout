@@ -1123,14 +1123,12 @@ html.hold-motion .hero-video { display: none; }
 }
 
 .saying-videos,
-.saying-press,
 .saying-blogs {
   display: grid;
   gap: 1rem;
   margin-top: 1.4rem;
 }
 .mention-card,
-.press-card,
 .blog-card {
   background: rgba(255, 255, 255, 0.48);
   border: 1px solid var(--line);
@@ -1183,7 +1181,6 @@ html.hold-motion .hero-video { display: none; }
 .mention-playbtn:hover .mention-play,
 .mention-playbtn:focus-visible .mention-play { background: var(--ember-deep); }
 .mention-body,
-.press-card,
 .blog-card { padding: 1rem 1.05rem 1.15rem; }
 .mention-card h3,
 .blog-card h3 {
@@ -1202,35 +1199,10 @@ html.hold-motion .hero-video { display: none; }
   content: "·";
   margin-left: 0.75rem;
 }
-.press-outlet {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 540;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
 .press-date {
   margin: 0.25rem 0 0.7rem;
   color: var(--ink-soft);
   font-size: 0.92rem;
-}
-.press-card blockquote,
-.press-summary {
-  margin: 0 0 1rem;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 520;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-}
-.press-card blockquote::before {
-  content: "“";
-  display: block;
-  font-size: 2.6rem;
-  line-height: 0.8;
-  color: var(--gold);
-  margin-bottom: 0.35rem;
 }
 .saying-note,
 .saying-frame {
@@ -1242,7 +1214,6 @@ html.hold-motion .hero-video { display: none; }
 .saying-frame { margin-top: 1.75rem; }
 @media (min-width: 800px) {
   .saying-videos,
-  .saying-press,
   .saying-blogs { grid-template-columns: 1fr 1fr; }
 }
 

@@ -13,7 +13,7 @@ import thumbLabs from '../assets/press/yt-jEpAVhuVlnc.jpg';
 
 const title = 'What People Are Saying | Crystal Peak Lookout';
 const description =
-  'Videos, press, and blog stays about Crystal Peak Lookout near Fernwood, Idaho, from guests, filmmakers, and writers since 2018.';
+  'Videos and blog stays about Crystal Peak Lookout near Fernwood, Idaho, from guests and filmmakers since 2018.';
 
 const hero = photo('crystal-peak-fire-lookout-glowing-at-night');
 const crumbs = [
@@ -101,37 +101,6 @@ const videos = [
   },
 ];
 
-const press = [
-  {
-    outlet: 'The Hustle',
-    date: 'October 2024',
-    text: 'The main lookout is tiny (14’x14’), but it sits on a 25-foot-tall perch and boasts 360-degree views of forestland.',
-    quote: true,
-    url: 'https://thehustle.co/meet-the-woman-who-builds-the-worlds-most-unique-airbnbs',
-  },
-  {
-    outlet: 'Idaho Statesman',
-    date: 'August 2021',
-    text: "Airbnb picked the lookout for its 2021 list of 16 'roadside curiosities' across America.",
-    quote: false,
-    url: 'https://www.idahostatesman.com/news/business/article253313358.html',
-  },
-  {
-    outlet: 'KTVB',
-    date: 'September 2018',
-    text: 'Ever wanted to sleep among the trees in North Idaho? Well, now is your chance.',
-    quote: true,
-    url: 'https://www.ktvb.com/article/news/fire-lookout-in-north-idaho-transformed-into-airbnb/277-591946776',
-  },
-  {
-    outlet: 'Business Insider',
-    date: '2022',
-    text: "Features the lookout among a builder's best-known Airbnbs, citing its sauna, wood stove and 13 forested acres.",
-    quote: false,
-    url: 'https://www.businessinsider.com/unique-tiny-homes-airbnb-built-by-former-potato-factory-worker-2022-6',
-  },
-];
-
 const stays = [
   {
     name: 'The Mandagies',
@@ -173,7 +142,7 @@ const stays = [
     class="is-short"
     kicker="Films, stories, and stays"
     title="What People Are Saying"
-    lede="Guests, filmmakers and writers have been telling the lookout’s story since 2018. Here’s some of what they’ve shared."
+    lede="Guests and filmmakers have been telling the lookout’s story since 2018. Here’s some of what they’ve shared."
     crumbs={crumbs}
     compact
     backdrop={hero.src}
@@ -225,23 +194,6 @@ const stays = [
         ))}
       </div>
       <p class="saying-note">View counts as of December 2026.</p>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <p class="kicker">In the press</p>
-      <h2>Stories from newspapers and magazines.</h2>
-      <div class="saying-press">
-        {press.map((item) => (
-          <article class="press-card">
-            <p class="press-outlet">{item.outlet}</p>
-            <p class="press-date">{item.date}</p>
-            {item.quote ? <blockquote>{item.text}</blockquote> : <p class="press-summary">{item.text}</p>}
-            <a href={item.url} target="_blank" rel="noopener">Read the story</a>
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 
