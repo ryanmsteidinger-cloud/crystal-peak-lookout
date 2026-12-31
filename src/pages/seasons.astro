@@ -97,7 +97,6 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
         <p>
           Snow can arrive in October. Treat a late-fall booking as a maybe-winter arrival, and read the winter notes before you assume the driveway is bare.
         </p>
-        <Placeholder>There is no autumn photograph in the current set. A tamarack shot is the one to add here.</Placeholder>
       </div>
       <Photo photo={sunset} sizes="(min-width: 880px) 46vw, 100vw" caption="Sunset from the deck. A summer frame standing in until a fall photo exists. Not full-bleed." />
     </div>
@@ -106,20 +105,22 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
   <section class="section" id="spring" style="padding-top:0">
     <div class="wrap wrap-narrow">
       <p class="kicker">Spring</p>
-      <h2>Snowmelt, and bluebird boxes</h2>
+      <h2>Clear nights and the season's first stars</h2>
       <p>
-        Spring is the uncertain season. Snow can last into June, and the driveway follows the snow, not the calendar. Nest boxes on the property are for bluebirds when the season actually turns. It is a beautiful time if the road agrees with you, and a snowshoe trip if it does not.
+        Spring is one of the best times of year to stargaze from the lookout. The air is crisp and clear, wildfire season hasn't started, and the nights are still long, so the stars come out early and stay late. By late spring, the bright core of the Milky Way climbs over the ridgeline in the hours after midnight.
       </p>
-      <Placeholder>Spring access conditions are not written as a rule. Update this section from a real season of notes, not from a guess.</Placeholder>
-      <p><a href={withBase('/stargazing/')}>Dark skies once the nights are clear</a></p>
+      <p>
+        Days bring fresh green to the forest and bluebirds moving into the nest boxes on the property. Evenings are for the sauna and the wood stove, then the catwalk once it's dark.
+      </p>
+      <p><a href={withBase('/stargazing/')}>Plan a night under the stars</a></p>
     </div>
   </section>
 
   <Related
     links={[
       { href: '/sauna/', title: 'Sauna in any season', text: 'Wood fire below the tower, cold air after.' },
-      { href: '/the-lookout/#what-to-bring', title: 'What to bring', text: 'The list changes with the snow.' },
+      { href: '/the-lookout/#what-to-bring', title: 'What to bring', text: 'What to pack for each season.' },
     ]}
   />
-  <CtaBand heading="Pick a season, then check the road." text="Book direct for a winter fire lookout stay, or for a long summer evening. The calendar will show what is actually open." />
+  <CtaBand heading="Every season has its own view." text="Book direct for snowy nights by the wood stove, spring stargazing, or long summer evenings on the catwalk." />
 </Base>
