@@ -3,7 +3,6 @@ import { withBase } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import Placeholder from '../components/Placeholder.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Related from '../components/Related.astro';
 import { photo } from '../data/photos';
@@ -55,7 +54,7 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
           <p>
             Pack warm gloves, extra socks, and waterproof boots. If snow keeps falling, lower the window flaps now and then so the roof can shed it. Firewood is supplied. A firestarter log is still a good thing to bring.
           </p>
-          <p><a href={withBase('/getting-here/#winter')}>Winter access, without a promise of a shuttle</a></p>
+          <p><a href={withBase('/getting-here/#winter')}>How to get here in winter</a></p>
         </div>
         <Photo photo={winterWide} sizes="(min-width: 880px) 42vw, 80vw" />
       </div>
@@ -75,11 +74,10 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
           Summer is the easy version of the road and the generous version of the day. The driveway is still steep and still wants 4WD. After that, the hours are long, the huckleberries come on in the woods, and the deck stays warm into the evening. The sauna is there, and so is the cold bucket shower.
         </p>
         <p>
-          The cab is glass. On a hot afternoon it can warm up, and there are few opening windows. Come ready for that, or aim for the cooler ends of the day. A change to the ventilation is not something this page can claim.
+          The cab is glass on all sides, so a sunny afternoon can warm it up. Open the window and the door for a cross-breeze, and spend the heat of the day on the shady catwalk or down in the forest. Evenings cool off fast once the sun drops behind the ridge.
         </p>
-        <Placeholder>Confirm any window or ventilation work before softening the note about hot afternoons.</Placeholder>
       </div>
-      <Photo photo={summer} sizes="(min-width: 880px) 46vw, 100vw" caption="Summer wildflowers under the tower. Contained, because the file is 1280 pixels wide." />
+      <Photo photo={summer} sizes="(min-width: 880px) 46vw, 100vw" caption="Summer wildflowers under the tower." />
     </div>
     <div class="wrap" style="margin-top:1rem">
       <Photo photo={berries} sizes="(min-width: 800px) 50vw, 100vw" />
