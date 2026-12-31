@@ -80,6 +80,7 @@ const meta: Record<string, { category: string; usage?: PhotoUsage; note?: string
   },
   'crystal-peak-couple-lookout-bed-mountain-getaway': { category: 'Interior' },
   'crystal-peak-lookout-guest-relaxing-bed-snowy-windows': { category: 'Interior' },
+  'crystal-peak-tracked-rzr-snow-caretaker-ride': { category: 'Winter access' },
 };
 
 const alts = altText as Record<string, string>;
@@ -145,6 +146,7 @@ const order = [
   'crystal-peak-lookout-winter-snowcat-access',
   'crystal-peak-snowcat-trail-snowy-road',
   'crystal-peak-snowcat-cozy-plaid-blanket-winter-ride',
+  'crystal-peak-tracked-rzr-snow-caretaker-ride',
 ];
 
 export const allPhotos: Photo[] = build().sort((a, b) => {

@@ -766,6 +766,21 @@ html.hold-motion .hero-video { display: none; }
   font-size: clamp(1.15rem, 1.5vw, 1.35rem);
 }
 .access-callout p { margin: 0; }
+.ride-offer {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  align-items: start;
+}
+.ride-offer h3 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+.ride-offer p { margin: 0; }
+.ride-offer .frame { margin: 0; }
+@media (min-width: 800px) {
+  .ride-offer { grid-template-columns: minmax(0, 1fr) 16rem; gap: 1.25rem; }
+}
 .tbc {
   margin: 0.9rem 0;
   padding: 0.75rem 0.9rem;

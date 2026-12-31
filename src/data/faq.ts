@@ -14,7 +14,7 @@ export const faq: FaqItem[] = [
     id: '4wd',
     question: 'Do I need a 4WD vehicle?',
     answer:
-      'Yes. The last quarter mile is steep, rocky, and has a sharp turn at the start. Most cars can manage the 4.5 miles of gravel forest road before that, but the driveway itself needs four-wheel drive, usually in four-wheel-low, taken slowly. If you do not have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips.',
+      'Yes. The last quarter mile is steep, rocky, and has a sharp turn at the start. Most cars can manage the 4.5 miles of gravel forest road before that, but the driveway itself needs four-wheel drive, usually in four-wheel-low, taken slowly. If you do not have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips. A caretaker ride is available for $100 each way; request it when you book.',
   },
   {
     id: 'sleeps',
@@ -56,7 +56,7 @@ export const faq: FaqItem[] = [
     id: 'winter',
     question: 'Is it open in winter?',
     answer:
-      'The lookout can be booked in winter, and access depends on the snow. Snow can start as early as October and last into June. Plan on a snow vehicle or on foot for the last stretch. A specific winter ride is not included, and whether one is offered is still being confirmed.',
+      'The lookout can be booked in winter, and access depends on the snow. Snow can start as early as October and last into June. Plan on a snow vehicle or on foot for the last stretch. A caretaker ride is available for $100 each way; request it when you book.',
   },
   {
     id: 'when',
@@ -98,7 +98,7 @@ export const faq: FaqItem[] = [
     id: 'addons',
     question: 'Can I take a ride on the side-by-side or buy a stargazing kit?',
     answer:
-      'Not yet. A side-by-side ride, a stargazing kit, and other add-ons will be offered only after insurance, a waiver, and prices are in place. They are described on the booking page as placeholders and cannot be purchased.',
+      'A caretaker ride can be requested when you book. A stargazing kit and other add-ons are not offered yet. Those are described on the booking page as placeholders and cannot be purchased.',
   },
   {
     id: 'airbnb',

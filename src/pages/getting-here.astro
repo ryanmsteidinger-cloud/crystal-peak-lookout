@@ -15,6 +15,7 @@ const description =
 
 const hero = photo('crystal-peak-lookout-snowshoe-approach-fire-tower');
 const summer = photo('crystal-peak-fire-lookout-summer-forest-tower');
+const ride = photo('crystal-peak-tracked-rzr-snow-caretaker-ride');
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Getting here', path: '/getting-here/' },
@@ -65,6 +66,13 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
             <h3>No 4WD? Park and walk up</h3>
             <p>If you don't have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips.</p>
           </aside>
+          <div class="ride-offer" id="ride-up">
+            <div>
+              <h3>Want a ride up?</h3>
+              <p>Prefer to leave the driving to us? Our caretakers will whisk you and your belongings up to the tower, and back down when it's time to go, for $100 each way. In winter, when snow closes the driveway, this is the easiest way in. Ask about the ride when you book, and we'll confirm the details and price.</p>
+            </div>
+            <Photo photo={ride} sizes="(min-width: 800px) 16rem, 100vw" caption="The ride up in winter." />
+          </div>
         </div>
         <div id="winter">
           <h2>Winter access</h2>
@@ -72,7 +80,7 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
             Snow can start as early as October and last into June. Conditions are unpredictable. Plan to leave your vehicle at a snow-line meeting point and come the rest of the way by snow vehicle, or hike or snowshoe the last stretch. The lookout is not described as accessible all winter. Access depends on the snow and on whatever vehicle plan is actually in place.
           </p>
           <Placeholder>
-            Winter access method, price, and whether any shuttle runs are all open. The previous operation used a snowcat, then a caretaker-driven Polaris RZR ride from town, and its listing also named snowmobiles. None of these is offered on this site until a plan, price, waiver and insurance are in place.
+            Winter ride schedule, waiver and insurance still to be set.
           </Placeholder>
           <p>
             If snow keeps falling while you are in the cab, lower the lookout’s window flaps now and then to shed it. Bring warm gloves, extra socks, and waterproof boots.
