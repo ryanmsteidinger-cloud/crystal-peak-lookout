@@ -29,6 +29,7 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
   jsonLd={[{ '@context': 'https://schema.org', ...breadcrumbLd(origin, crumbs) }]}
 >
   <PageHero
+    class="is-getting-here"
     kicker="Fernwood, Idaho"
     title="Getting to Crystal Peak Lookout: a forest road, a steep climb, and a quiet cab in the trees."
     lede="The lookout is in the forested hills above Fernwood, in Benewah County in the Idaho Panhandle."
@@ -64,7 +65,7 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
           </p>
           <aside class="access-callout" id="no-4wd">
             <h3>No 4WD? Park and walk up</h3>
-            <p>If you don't have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips.</p>
+            <p>If you don't have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. For winter arrivals, we keep snowshoes and a small sled at the bottom of the driveway, so you can strap on the snowshoes and pull your gear up. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips.</p>
           </aside>
           <div class="ride-offer" id="ride-up">
             <div>
@@ -90,30 +91,84 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
         <Photo photo={summer} sizes="(min-width: 800px) 60vw, 100vw" caption="The tower above summer forest, the dry-season version of the same climb. Shown at content width." />
       </div>
       <aside>
-        <svg class="area-map" viewBox="0 0 360 460" role="img" aria-labelledby="area-map-title area-map-desc">
+        <svg class="area-map" viewBox="0 0 360 520" role="img" aria-labelledby="area-map-title area-map-desc">
           <title id="area-map-title">General area around Fernwood, Idaho</title>
-          <desc id="area-map-desc">A schematic of Spokane, Coeur d’Alene, St. Maries, and Fernwood. It is not a property map and has no entrance pin.</desc>
-          <rect width="360" height="460" fill="#17211c"></rect>
-          <text x="24" y="36" fill="#f3ecdf" font-family="Georgia, serif" font-size="18">General area only</text>
-          <text x="24" y="58" fill="#c9bfb0" font-family="sans-serif" font-size="12">Not the driveway. Not a pin.</text>
-          <path d="M70 120 C 120 150, 150 140, 188 168 C 230 200, 250 250, 236 310" fill="none" stroke="#8d2e1e" stroke-width="2" stroke-dasharray="4 5"></path>
-          <g fill="#f3ecdf" font-family="sans-serif" font-size="14">
-            <circle cx="70" cy="120" r="5" fill="#e7b08a"></circle>
-            <text x="82" y="116">Spokane</text>
-            <text x="82" y="132" fill="#c9bfb0" font-size="11">about 2 hours</text>
-            <circle cx="188" cy="168" r="5" fill="#e7b08a"></circle>
-            <text x="200" y="164">Coeur d’Alene</text>
-            <text x="200" y="180" fill="#c9bfb0" font-size="11">about 70 miles</text>
-            <circle cx="210" cy="250" r="5" fill="#e7b08a"></circle>
-            <text x="222" y="246">St. Maries</text>
-            <text x="222" y="262" fill="#c9bfb0" font-size="11">roughly 20 miles</text>
-            <circle cx="236" cy="318" r="7" fill="#b7412c"></circle>
-            <text x="250" y="314">Fernwood</text>
-            <text x="250" y="330" fill="#c9bfb0" font-size="11">Benewah County</text>
+          <desc id="area-map-desc">A vintage-style topographic sketch of Spokane, Coeur d’Alene, St. Maries, Fernwood, the St. Joe River, and Crystal Peak Lookout. It shows the general area only, not the driveway, a gate, or a precise pin.</desc>
+          <defs>
+            <linearGradient id="map-paper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4ead6"></stop>
+              <stop offset="1" stop-color="#e4d3b4"></stop>
+            </linearGradient>
+            <radialGradient id="hill-shade" cx="38%" cy="32%" r="70%">
+              <stop offset="0" stop-color="#f7f1e4" stop-opacity="0.55"></stop>
+              <stop offset="0.55" stop-color="#cbb892" stop-opacity="0.18"></stop>
+              <stop offset="1" stop-color="#6d4b32" stop-opacity="0.22"></stop>
+            </radialGradient>
+            <pattern id="forest-tint" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="5" r="1.1" fill="#3e5c49" opacity="0.18"></circle>
+              <circle cx="13" cy="12" r="0.8" fill="#2c4036" opacity="0.14"></circle>
+            </pattern>
+          </defs>
+          <rect width="360" height="520" fill="url(#map-paper)"></rect>
+          <rect width="360" height="520" fill="url(#hill-shade)"></rect>
+          <path d="M0 210 C 40 180, 70 230, 110 200 C 150 168, 170 220, 210 190 C 250 160, 290 210, 360 176 L 360 520 L 0 520 Z" fill="#3e5c49" opacity="0.16"></path>
+          <rect width="360" height="520" fill="url(#forest-tint)"></rect>
+          <g fill="none" stroke="#6d4b32" stroke-linecap="round">
+            <path d="M18 86 C 70 70, 120 98, 176 78 C 230 58, 286 92, 344 74" stroke-width="0.7" opacity="0.45"></path>
+            <path d="M8 118 C 64 96, 118 128, 170 108 C 228 86, 280 124, 352 102" stroke-width="0.7" opacity="0.4"></path>
+            <path d="M14 150 C 72 132, 124 162, 178 140 C 236 116, 292 158, 348 136" stroke-width="1.35" opacity="0.62"></path>
+            <path d="M10 184 C 66 160, 122 196, 176 172 C 232 148, 286 190, 350 168" stroke-width="0.7" opacity="0.42"></path>
+            <path d="M16 218 C 74 198, 128 230, 184 206 C 240 182, 294 226, 346 204" stroke-width="0.7" opacity="0.4"></path>
+            <path d="M6 252 C 62 228, 120 266, 174 240 C 232 214, 288 260, 354 236" stroke-width="1.35" opacity="0.6"></path>
+            <path d="M20 286 C 76 266, 130 300, 186 274 C 242 248, 296 294, 342 272" stroke-width="0.7" opacity="0.42"></path>
+            <path d="M12 322 C 68 300, 126 336, 180 310 C 238 284, 292 330, 350 306" stroke-width="0.7" opacity="0.4"></path>
+            <path d="M18 356 C 74 336, 128 370, 184 344 C 240 318, 294 364, 346 342" stroke-width="1.35" opacity="0.58"></path>
+            <path d="M8 392 C 64 370, 122 406, 176 380 C 234 354, 290 400, 352 376" stroke-width="0.7" opacity="0.4"></path>
+            <path d="M22 426 C 78 408, 132 438, 188 414 C 244 390, 298 432, 340 412" stroke-width="0.7" opacity="0.38"></path>
           </g>
-          <text x="24" y="420" fill="#c9bfb0" font-family="sans-serif" font-size="12">Idaho Panhandle · St. Joe River country</text>
+          <path d="M292 248 C 268 262, 250 258, 232 274 C 214 290, 206 286, 188 302 C 168 320, 150 312, 128 328" fill="none" stroke="#3d6f8c" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M188 168 C 196 176, 204 174, 210 184 C 204 196, 190 198, 182 188 C 176 178, 180 170, 188 168 Z" fill="#7ea0b0" opacity="0.85"></path>
+          <text x="176" y="328" fill="#2f5d78" font-family="Fraunces Variable, Palatino, serif" font-size="11" font-style="italic">St. Joe River</text>
+          <g fill="#1b2822" font-family="Fraunces Variable, Palatino, serif">
+            <circle cx="62" cy="108" r="3.2" fill="#9a341f"></circle>
+            <text x="72" y="104" font-size="13">Spokane</text>
+            <text x="72" y="118" font-size="10" fill="#4e453c">about 2 hours</text>
+            <circle cx="176" cy="156" r="3.2" fill="#9a341f"></circle>
+            <text x="186" y="152" font-size="13">Coeur d’Alene</text>
+            <text x="186" y="166" font-size="10" fill="#4e453c">about 70 miles</text>
+            <circle cx="198" cy="268" r="3.2" fill="#9a341f"></circle>
+            <text x="208" y="264" font-size="13">St. Maries</text>
+            <text x="208" y="278" font-size="10" fill="#4e453c">roughly 20 miles</text>
+            <circle cx="168" cy="338" r="3.4" fill="#9a341f"></circle>
+            <text x="178" y="334" font-size="13">Fernwood</text>
+            <text x="178" y="348" font-size="10" fill="#4e453c">Benewah County</text>
+          </g>
+          <g transform="translate(214 368)" fill="#7c2918" stroke="#7c2918">
+            <path d="M8 2 L 14 2 L 16 10 L 6 10 Z" fill="#9a341f"></path>
+            <path d="M7 10 L 15 10 L 17 16 L 5 16 Z" fill="none" stroke-width="1.1"></path>
+            <path d="M6 16 L 4 28 M 16 16 L 18 28 M 8 16 L 8 28 M 14 16 L 14 28" fill="none" stroke-width="1.1"></path>
+            <path d="M3 28 L 19 28" fill="none" stroke-width="1.2"></path>
+          </g>
+          <text x="236" y="384" fill="#7c2918" font-family="Fraunces Variable, Palatino, serif" font-size="11">Crystal Peak</text>
+          <text x="236" y="397" fill="#7c2918" font-family="Fraunces Variable, Palatino, serif" font-size="11">Lookout</text>
+          <g transform="translate(312 78)" fill="none" stroke="#1b2822">
+            <circle cx="0" cy="0" r="16" stroke-width="0.8"></circle>
+            <path d="M0 -14 L 3.2 2 L 0 -1 L -3.2 2 Z" fill="#9a341f" stroke="none"></path>
+            <path d="M0 14 L 2.4 -1 L 0 1 L -2.4 -1 Z" fill="#1b2822" stroke="none"></path>
+            <text x="0" y="-20" text-anchor="middle" fill="#1b2822" stroke="none" font-family="Fraunces Variable, Palatino, serif" font-size="10">N</text>
+          </g>
+          <g transform="translate(24 468)" fill="#1b2822" font-family="Fraunces Variable, Palatino, serif">
+            <path d="M0 0 H 72" stroke="#1b2822" stroke-width="1.4"></path>
+            <path d="M0 -4 V 4 M 36 -3 V 3 M 72 -4 V 4" stroke="#1b2822" stroke-width="1.2"></path>
+            <text x="0" y="16" font-size="10">0</text>
+            <text x="58" y="16" font-size="10">20 mi</text>
+            <text x="86" y="4" font-size="10" fill="#4e453c">approx.</text>
+          </g>
+          <text x="24" y="36" fill="#1b2822" font-family="Fraunces Variable, Palatino, serif" font-size="16">General area only</text>
+          <text x="24" y="52" fill="#4e453c" font-family="Fraunces Variable, Palatino, serif" font-size="11">Not the driveway. Not a pin.</text>
+          <rect x="8" y="8" width="344" height="504" fill="none" stroke="#6d4b32" stroke-width="1.2"></rect>
         </svg>
-        <p class="area-note">The mark is the town of Fernwood, not the tower. Driving times are approximations.</p>
+        <p class="area-note">The tower marks the lookout’s general area above Fernwood, not the driveway or a pin. Driving times are approximations.</p>
       </aside>
     </div>
   </section>
