@@ -104,7 +104,7 @@ export const faq: FaqItem[] = [
     id: 'airbnb',
     question: 'Can I book on Airbnb instead?',
     answer:
-      'Yes, you can also book the lookout on Airbnb. Guest reviews from past stays are on the reviews page.',
+      'Yes, you can also book the lookout on Airbnb.',
   },
 ];
 
