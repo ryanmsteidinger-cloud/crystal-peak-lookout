@@ -45,7 +45,15 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
         {faq.map((item) => (
           <article id={item.id}>
             <h2>{item.question}</h2>
-            <p>{item.answer}</p>
+            {item.id === 'airbnb' ? (
+              <>
+                <p>Yes, you can also book the lookout on Airbnb.</p>
+                <Placeholder>Add the new Airbnb listing link here once it is live.</Placeholder>
+                <p>Guest reviews from past stays are on the reviews page.</p>
+              </>
+            ) : (
+              <p>{item.answer}</p>
+            )}
             {item.id === 'cancellation' && (
               <Placeholder>Paste the final cancellation policy here and in the booking engine together, so the two never disagree.</Placeholder>
             )}
