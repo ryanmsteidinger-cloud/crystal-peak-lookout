@@ -517,6 +517,16 @@ html.hold-motion .hero-video { display: none; }
   .split.reverse .split-media { order: -1; }
 }
 .frame picture, .frame img { display: block; width: 100%; height: auto; }
+#spring .frame.limited {
+  width: min(100%, 1280px);
+  max-width: 1280px;
+}
+#spring .frame.limited img,
+#spring .frame.limited picture {
+  width: 100%;
+  max-width: 1280px;
+  height: auto;
+}
 .frame figcaption, .caption {
   margin-top: 0.45rem;
   font-size: 0.88rem;
