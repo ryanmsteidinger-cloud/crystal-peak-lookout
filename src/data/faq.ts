@@ -44,7 +44,7 @@ export const faq: FaqItem[] = [
     id: 'heat',
     question: 'How do you heat the cabin and cook?',
     answer:
-      'A glass-front wood stove heats the cab, and firewood is supplied. Never leave the fire unattended. Cooking is a propane burner, a cooler, and ice you bring yourself. The nearest store is the Fernwood Mercantile, which closes early.',
+      'A glass-front wood stove heats the cab, and firewood is supplied. Never leave the fire unattended. Cooking is on a propane burner. There's a cooler for your food, but bring your own ice. The nearest store is the Fernwood Mercantile, which closes early.',
   },
   {
     id: 'sauna',
