@@ -74,7 +74,7 @@ export const faq: FaqItem[] = [
     id: 'times',
     question: 'What is the check-in and check-out time?',
     answer:
-      'Check-in and check-out times are not set yet. Arrival instructions, including how the lock works, are sent only after you book. They are not published on this website.',
+      'Check-in is at 3 pm and check-out is at 11 am. Arrival instructions are sent after you book.',
   },
   {
     id: 'cancellation',

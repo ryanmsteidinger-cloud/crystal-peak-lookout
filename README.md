@@ -104,7 +104,7 @@ These are easy to add by accident. Leave them out until they are true, and some 
 - An elevation for this ridge
 - “Open all winter” or a named snowcat / shuttle / side-by-side as something guests can buy
 - A deck fire pit as a current amenity
-- Check-in times or a cancellation policy, until they are chosen
+- A cancellation policy, until it is chosen
 - “Licensed” or “insured”
 - People photos in ads, until model releases are confirmed
 
@@ -118,28 +118,27 @@ Each one is marked on the page with the word **Placeholder**, except the hero fi
 4. Inquiry form and footer form do not send. No public email or phone.
 5. Nightly rate, fees, taxes, minimum stay, damage deposit.
 6. Cancellation policy.
-7. Check-in and check-out times. Lock details stay off the site even after they exist.
-8. Direct-booking perk, and the new Airbnb listing URL.
-9. Towels, linens, and what the kitchen is stocked with.
-10. Acreage, after a survey or the title (about 12 vs. 13).
-11. Winter access: method, price, and whether any ride is offered.
-12. What happens if a guest cannot drive the 4WD driveway, including parking at the bottom.
-13. Spring access conditions.
-14. A real autumn photograph. Fall copy is up; the picture is a summer sunset standing in.
-15. Sauna capacity, operating limits, and confirmation of the torch and firestarter.
-16. Deck fire pit: older photo held back; recent reports say it was removed.
-17. Smoke and CO alarms: not claimed. Install them, then add one line to the safety answer.
-18. Add-ons: side-by-side ride, stargazing kit, firewood and ice bundle, winter ride. Each needs insurance, a waiver, and a price.
-19. Stargazing kit contents.
-20. People photos, pending model-release confirmation (`/gallery/#held`).
-21. Snowcat photos are an earlier season and are not transport.
-22. Photographer credit.
-23. Final logo. The mark in the header is a working stand-in.
-24. One neutral “today” sentence on the history page, with no person’s name, if you want a line about new stewardship.
-25. Social profile URLs (`sameAs` is omitted until they exist).
-26. Summer ventilation / opening windows.
-27. Journal essays marked **Planned**. They are not separate URLs yet.
-28. Missing pictures: the driveway, fall, spring, the stair as a guest sees it, the sauna in winter, and higher-resolution summer frames.
-29. Analytics, Google Business Profile, and Google Vacation Rentals. Those are accounts, not pages.
+7. Direct-booking perk, and the new Airbnb listing URL.
+8. Towels, linens, and what the kitchen is stocked with.
+9. Acreage, after a survey or the title (about 12 vs. 13).
+10. Winter access: method, price, and whether any ride is offered.
+11. What happens if a guest cannot drive the 4WD driveway, including parking at the bottom.
+12. Spring access conditions.
+13. A real autumn photograph. Fall copy is up; the picture is a summer sunset standing in.
+14. Sauna capacity, operating limits, and confirmation of the torch and firestarter.
+15. Deck fire pit: older photo held back; recent reports say it was removed.
+16. Smoke and CO alarms: not claimed. Install them, then add one line to the safety answer.
+17. Add-ons: side-by-side ride, stargazing kit, firewood and ice bundle, winter ride. Each needs insurance, a waiver, and a price.
+18. Stargazing kit contents.
+19. People photos, pending model-release confirmation (`/gallery/#held`).
+20. Snowcat photos are an earlier season and are not transport.
+21. Photographer credit.
+22. Final logo. The mark in the header is a working stand-in.
+23. One neutral “today” sentence on the history page, with no person’s name, if you want a line about new stewardship.
+24. Social profile URLs (`sameAs` is omitted until they exist).
+25. Summer ventilation / opening windows.
+26. Journal essays marked **Planned**. They are not separate URLs yet.
+27. Missing pictures: the driveway, fall, spring, the stair as a guest sees it, the sauna in winter, and higher-resolution summer frames.
+28. Analytics, Google Business Profile, and Google Vacation Rentals. Those are accounts, not pages.
 
 `docs/source-briefs/` has the content brief, the booking comparison, the asset manifest, and the alt text the pages were written from.

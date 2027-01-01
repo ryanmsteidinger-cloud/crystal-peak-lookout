@@ -46,9 +46,6 @@ const origin = Astro.site ?? new URL('https://crystalpeaklookout.com');
           <article id={item.id}>
             <h2>{item.question}</h2>
             <p>{item.answer}</p>
-            {item.id === 'times' && (
-              <Placeholder>Add check-in and check-out once they are chosen. Keep lock instructions out of this page.</Placeholder>
-            )}
             {item.id === 'cancellation' && (
               <Placeholder>Paste the final cancellation policy here and in the booking engine together, so the two never disagree.</Placeholder>
             )}
