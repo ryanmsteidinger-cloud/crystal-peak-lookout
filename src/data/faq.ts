@@ -98,7 +98,7 @@ export const faq: FaqItem[] = [
     id: 'addons',
     question: 'Can I take a ride on the side-by-side or buy a stargazing kit?',
     answer:
-      'A caretaker ride can be requested when you book. A stargazing kit and other add-ons are not offered yet. Those are described on the booking page as placeholders and cannot be purchased.',
+      'Yes. During checkout you can add a side-by-side ride with our caretakers ($100 each way), a fire pit kit, or a stargazing kit, and we also offer couples, engagement and sourdough packages.',
   },
   {
     id: 'airbnb',
