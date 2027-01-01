@@ -20,7 +20,7 @@ export const faq: FaqItem[] = [
     id: 'sleeps',
     question: 'How many people can stay?',
     answer:
-      'Two guests, on one bed, in a 14-by-14-foot cab. The previous listing described the bed as a queen; the mattress size is being confirmed and is not final on this site. It is a stay for two, not a group.',
+      "Two adults. The cab is 14 by 14 feet with one queen bed, so it's a stay for two, and you're welcome to bring up to two four-legged companions.",
   },
   {
     id: 'bathroom',
