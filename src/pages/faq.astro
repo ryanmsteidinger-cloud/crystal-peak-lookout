@@ -12,7 +12,10 @@ const title = 'Fire Lookout Stay FAQ: Water, Toilet, 4WD, Winter';
 const description =
   'Answers about staying in a fire lookout: water, toilet, power, sauna, pets, winter access and what to bring.';
 
-const hero = photo('crystal-peak-lookout-reading-nook-books-windows');
+const hero = {
+  ...photo('crystal-peak-lookout-deck-golden-hour-forest-view'),
+  alt: 'The lookout catwalk at golden hour, looking over the forest.',
+};
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'FAQ', path: '/faq/' },
