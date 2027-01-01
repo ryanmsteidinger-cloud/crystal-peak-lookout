@@ -14,7 +14,7 @@ export const faq: FaqItem[] = [
     id: '4wd',
     question: 'Do I need a 4WD vehicle?',
     answer:
-      'Yes. The last quarter mile is steep, rocky, and has a sharp turn at the start. Most cars can manage the 4.5 miles of gravel forest road before that, but the driveway itself needs four-wheel drive, usually in four-wheel-low, taken slowly. If you do not have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips. A caretaker ride is available for $100 each way; request it when you book.',
+      'Yes. The last quarter mile is steep, rocky, and has a sharp turn at the start. Most cars can manage the 4.5 miles of gravel forest road before that, but the driveway itself needs four-wheel drive, usually in four-wheel-low, taken slowly. If you do not have a 4WD or AWD vehicle with good clearance, park at the bottom of the driveway and walk the last quarter mile up. In winter, snow can close the driveway, so you may need to park at the closest spot you can safely reach and hike in from there. The climb is steep and feels harder with a cooler and water jugs, so pack light, use a backpack, and plan on a couple of trips. For winter arrivals, we keep snowshoes and a small sled at the bottom of the driveway, so you can strap on the snowshoes and pull your gear up. A caretaker ride is available for $100 each way; request it when you book.',
   },
   {
     id: 'sleeps',
