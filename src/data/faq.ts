@@ -32,7 +32,7 @@ export const faq: FaqItem[] = [
     id: 'water',
     question: 'Is there running water?',
     answer:
-      'No drinking water comes from a tap. In summer a gravity-fed line supplies untreated water for dishes and the sauna bucket shower. It is not for drinking, and it may be dry or frozen outside summer, so bring all the drinking and cooking water you need, about a gallon per person per day.',
+      "There's no running water, but there is a small supply of untreated water for dishes, bucket showers and the like. It isn't for drinking, and it may be dry or frozen in winter, so you must pack in all the drinking and cooking water you need, about a gallon per person per day.",
   },
   {
     id: 'power',
